@@ -54,11 +54,11 @@ Write-Host "Run record: $path (commit $($git.Short)$(if ($git.Dirty) { ', DIRTY'
 
 # mlagents-learn and PyTorch print warnings on stderr. With ErrorActionPreference = Stop, Windows
 # PowerShell 5.1 turns those into a terminating error, so run the trainer with Continue and keep stderr
-# as plain text. The console output is kept in results\_console\<record name>.log (not inside
+# as plain text. The console output is kept in results\_console\<RunId>_<time>.log (not inside
 # results\<RunId>, which mlagents-learn requires not to exist for a new run).
 $logDir = Join-Path $root 'results\_console'
 New-Item -ItemType Directory -Force $logDir | Out-Null
-$consoleLog = Join-Path $logDir "$recName.log"
+$consoleLog = Join-Path $logDir "$($RunId)_$((Get-Date).ToString('yyyyMMdd-HHmmss')).log" # one file per start
 $code = 1
 try {
     $ErrorActionPreference = 'Continue'
