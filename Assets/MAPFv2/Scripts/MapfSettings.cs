@@ -80,6 +80,7 @@ namespace MapfV2
             defaults = Snapshot();
             // With a trainer connected, evaluation mode is off unless the YAML asks for it.
             if (Academy.Instance.IsCommunicatorOn) defaults["eval_mode"] = 0;
+            ResolveSimSeed();
             condition = condition.Trim();
             ApplyStrings();
             Refresh();
@@ -88,6 +89,55 @@ namespace MapfV2
                 Time.timeScale = evalTimeScale;
                 Application.targetFrameRate = -1;
                 QualitySettings.vSyncCount = 0;
+            }
+        }
+
+        // ---- simulation seed ----------------------------------------------------
+        /// <summary>
+        /// Seed of the simulation's own randomness during training: map choice, spawn points, goals,
+        /// moving obstacles and robot faults. With a trainer connected it is the seed ML-Agents gives this
+        /// environment copy (mlagents-learn --seed S gives copy k the seed S + k). "-sim_seed N" overrides it.
+        /// Without either (Play in the editor with no trainer) it falls back to the clock.
+        /// </summary>
+        public int SimSeed { get; private set; }
+        /// <summary>Where SimSeed came from: "trainer", "command line" or "clock" (not reproducible).</summary>
+        public string SimSeedSource { get; private set; } = "clock";
+
+        void ResolveSimSeed()
+        {
+            if (cli.TryGetValue("sim_seed", out var v) && int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out var s))
+            {
+                SimSeed = s; SimSeedSource = "command line";
+            }
+            else if (Academy.Instance.IsCommunicatorOn)
+            {
+                // The Academy stores the trainer's seed in a private field (and seeds UnityEngine.Random with it).
+                var f = typeof(Academy).GetField("m_InferenceSeed",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                SimSeed = f != null ? (int)f.GetValue(Academy.Instance)
+                                    : UnityEngine.Random.Range(int.MinValue, int.MaxValue);
+                SimSeedSource = "trainer";
+            }
+            else
+            {
+                SimSeed = Environment.TickCount; SimSeedSource = "clock";
+            }
+            Debug.Log($"[MAPFv2] Simulation seed {SimSeed} ({SimSeedSource})");
+        }
+
+        /// <summary>Deterministic mix of several integers into one seed (stable across runs and platforms).</summary>
+        public static int MixSeed(params int[] values)
+        {
+            unchecked
+            {
+                uint h = 2166136261u;
+                foreach (var v in values)
+                {
+                    uint x = (uint)v;
+                    for (int b = 0; b < 4; b++) { h ^= (x & 0xFF); h *= 16777619u; x >>= 8; }
+                }
+                h ^= h >> 15; h *= 0x2C1B3C6Du; h ^= h >> 12;
+                return (int)(h & 0x7FFFFFFF);
             }
         }
 

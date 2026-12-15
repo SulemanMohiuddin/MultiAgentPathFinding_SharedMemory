@@ -16,6 +16,7 @@ C1 is the baseline condition:
 | Goals | one per robot, assigned at random during training (`assigner 0`) |
 | Episode | one-shot, at most 60 s, ends early on success or after 12 s without progress |
 | Training budget | 5 × 10⁶ steps per seed, 5 seeds (1–5) |
+| Seeds | the training seed sets the network's starting weights **and** the simulation's episodes (map order, spawns, goals); evaluation seeds 0–4 give every model the same test episodes (method spec §1, Seeds) |
 | Config | [config/MAPFv2_C1_BaseMaps.yaml](../../config/MAPFv2_C1_BaseMaps.yaml) |
 
 The same six maps are used for training and evaluation, so C1 measures how well the original study

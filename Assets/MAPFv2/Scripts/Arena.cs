@@ -121,8 +121,13 @@ namespace MapfV2
             arenaCount = FindObjectsOfType<Arena>().Length;
             Memory = new SharedMemory(robots.Count);
             group = new SimpleMultiAgentGroup();
-            rng = new System.Random(System.Environment.TickCount + arenaIndex * 977);
-            for (int i = 0; i < robots.Count; i++) { robots[i].arena = this; robots[i].index = i; }
+            // training randomness (map choice, spawns, goals, obstacles, faults) follows the simulation seed
+            rng = new System.Random(MapfSettings.MixSeed(Settings.SimSeed, arenaIndex, 1));
+            for (int i = 0; i < robots.Count; i++)
+            {
+                robots[i].arena = this; robots[i].index = i;
+                robots[i].SeedNoise(MapfSettings.MixSeed(Settings.SimSeed, arenaIndex, i, 2));
+            }
             if (master != null) master.arena = this;
             ApplyFrozenModels();
             StartEpisode();
@@ -161,6 +166,8 @@ namespace MapfV2
                 if (evalIndex >= S.evalEpisodes) { Idle(); return; }
                 mapSeed = (S.mapSplit == 1 ? TestSeedOffset : 0) + evalIndex;
                 epRng = new System.Random(unchecked(S.evalSeed * 7_919_993 + evalIndex * 104_729 + 17));
+                // faults (action noise, delays) are the same in episode i for every model and condition
+                for (int i = 0; i < robots.Count; i++) robots[i].SeedNoise(MapfSettings.MixSeed(S.evalSeed, evalIndex, i, 3));
             }
             else
             {
@@ -710,6 +717,7 @@ namespace MapfV2
             {
                 ["condition"] = S.condition,
                 ["git_commit"] = S.gitCommit,
+                ["sim_seed"] = S.evalMode ? "" : S.SimSeedSource == "clock" ? "clock" : S.SimSeed.ToString(),
                 ["eval_seed"] = S.eval_seed_string(),
                 ["robot_model"] = S.robotModelName,
                 ["master_model"] = S.masterModelName,

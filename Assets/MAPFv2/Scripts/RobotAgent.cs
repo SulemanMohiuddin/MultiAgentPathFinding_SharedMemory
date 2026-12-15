@@ -59,8 +59,10 @@ namespace MapfV2
         {
             rb = GetComponent<Rigidbody>();
             buffer = GetComponent<BufferSensorComponent>();
-            rng = new System.Random(System.Environment.TickCount ^ (index * 7919) ^ GetInstanceID());
         }
+
+        /// <summary>Seeds this robot's fault randomness (action noise, delays); called by the arena.</summary>
+        public void SeedNoise(int seed) => rng = new System.Random(seed);
 
         public override void OnEpisodeBegin() { } // the arena resets robots
 

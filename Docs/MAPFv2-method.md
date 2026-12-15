@@ -20,9 +20,40 @@ signal (§3.1), intent waypoints (§4) and metrics.
 | Mixed | 1.5 m | as above | one of the four families above, chosen by the map seed |
 | Base maps 1–6 | 0.175 m (planning only) | 98 × 95 | the six maps of the original study (§1.2) |
 
-**Seeds.** Training episodes draw map seeds from [0, 999 999]. Evaluation uses map seeds
-1 000 000 + *i* for episode *i* (held-out maps, `map_split = 1`). The evaluation seed (`eval_seed`)
-sets spawn points and goals, so each (evaluation seed, episode) pair is reproducible.
+**Seeds.** There are three kinds of seed.
+
+1. **Training seed** *S* (`train.ps1 -Seed S`, passed on as `mlagents-learn --seed S`). It controls:
+   - the network's starting weights and the trainer's own random choices;
+   - every random choice the simulation makes during training: map seeds, base-map choice, spawn
+     points, goals, moving obstacles and robot faults.
+
+   How it reaches each arena and robot:
+   - ML-Agents gives environment copy *k* the seed *S* + *k*.
+   - Each arena seeds its generator with a fixed mix of (*S* + *k*, arena index), and each robot's
+     fault generator with (*S* + *k*, arena index, robot index).
+   - Every arena therefore sees a different but repeatable sequence of episodes.
+
+   What this guarantees and what it doesn't:
+   - Two runs with the same seed and the same number of copies face the same sequence of episodes
+     from the same starting network. This was checked: 8 of 8 arenas started identically.
+   - Their training curves still differ slightly, because the timing of parallel copies is not
+     deterministic.
+   - Training CSV rows record the seed in `sim_seed`. The command-line option `-sim_seed N`
+     overrides it.
+
+   Training seeds are the unit of replication (§8).
+2. **Evaluation seed** (`eval_seed`).
+   - Episode *i* starts from `Random(eval_seed · 7 919 993 + i · 104 729 + 17)`, which sets spawn
+     points and goals.
+   - The robots' fault generators are reseeded every episode from (`eval_seed`, *i*, robot index).
+   - Every model and condition therefore faces exactly the same starts and faults (paired
+     comparisons).
+   - Evaluation seeds add test episodes; they are not independent replicates.
+3. **Map seed.**
+   - Procedural training maps use map seeds from [0, 999 999]. Evaluation uses map seeds
+     1 000 000 + *i* for episode *i* (held-out maps, `map_split = 1`).
+   - The six base maps are fixed layouts (recorded as map seed −1 … −6). With `legacy_map 0`, training
+     draws the map from the training-seeded generator, and evaluation cycles through Map1 → Map6.
 
 ### 1.1 Robot-width margin (configuration space)
 Robots are discs of radius *r* = 0.35 m. For planning, each wall cell is inflated by
