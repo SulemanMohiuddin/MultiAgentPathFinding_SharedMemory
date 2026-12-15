@@ -1,0 +1,32 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+.vs/
+.vscode/
+.idea/
+*.tmp
+sysinfo.txt
+crashlytics-build.properties
+
+# Builds (rebuild with Tools > MAPF v2 > Build Player)
+/[Bb]uilds/
+
+# Python environment
+/venv/
+__pycache__/
+
+# Training outputs: too large for git; archive separately (e.g. Zenodo). The run records in runs/
+# and the evaluation CSVs in EvalLogs/ are tracked.
+/results/

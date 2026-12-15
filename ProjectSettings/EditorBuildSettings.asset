@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/CityTraffic/Scenes/CityTraffic.unity
+    guid: 24b3350f28194bd42ab8299e42d84431
+  - enabled: 1
+    path: Assets/MAPFv2/Scenes/MAPFv2.unity
+    guid: c57edd467d3e7544b830816550ab8bad
+  m_configObjects: {}

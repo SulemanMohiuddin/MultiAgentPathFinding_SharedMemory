@@ -1,0 +1,38 @@
+# Phase 0 exit check: re-run of an old map (Map5 of the original paper) through the new pipeline.
+# Same layout as the old experiments (imported with Tools > MAPF v2 > Import Old Maps), 2 robots,
+# no communication, random goals. Map5 is used for training and evaluation, so this is a
+# replication on a known map, not a generalisation test.
+#   .\mapf_tools\train.ps1 -Config config\MAPFv2_Robots_LegacyMap5.yaml -RunId MapfR_Legacy5_s1 -Seed 1
+behaviors:
+  Robot:
+    trainer_type: poca
+    hyperparameters:
+      batch_size: 1024
+      buffer_size: 20480
+      learning_rate: 3.0e-4
+      learning_rate_schedule: linear
+      beta: 5.0e-3
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+    network_settings:
+      normalize: false
+      hidden_units: 256
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    keep_checkpoints: 10
+    checkpoint_interval: 250000
+    max_steps: 2.0e6
+    time_horizon: 128
+    summary_freq: 20000
+environment_parameters:
+  map_type: 5          # legacy fixed layout
+  legacy_map: 5
+  num_robots: 2
+  comm_mode: 0
+  assigner: 0
+  task_mode: 0
+  episode_seconds: 60

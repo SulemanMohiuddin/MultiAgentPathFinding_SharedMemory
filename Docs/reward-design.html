@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City traffic reward design</title>
+<meta name="claude:search" content="An explainer of the reinforcement-learning rewards for a Unity ML-Agents city traffic simulation with three car agents and one master route-planning agent. A slider sets the trip time and a chart shows how the car and master rewards change with it, including the deadline and the failure 30 seconds after it, followed by tables of every reward term with its equation and value. Styled like a dark asphalt road with lane-yellow accents; also known as a reward function reference or reward shaping cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1efe9,#141618);--ink:light-dark(#1b1d20,#ecebe6);--mut:light-dark(#5c5f63,#a4a7ab);--line:light-dark(#d6d3cb,#2d3135);--panel:light-dark(#fff,#1d2023);--road:#24282c;--lane:#f2b705;--laneTx:light-dark(#8a6400,#f2b705);--good:light-dark(#16804a,#43c47c);--bad:light-dark(#c42e20,#ff6a5a);--blue:light-dark(#1d5fd1,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px}
+p{max-width:68ch;margin:.4em 0 1em}
+.hero{background:var(--road);color:#ecebe6;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--lane) 0 60px,transparent 60px 100px)}
+.hero p{color:#c6c8cb}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chart{background:#1b1e21;border-radius:10px;padding:12px}
+svg{display:block;width:100%;height:340px}
+.ctl{display:grid;gap:14px;margin-bottom:16px}
+label{display:grid;gap:4px;font-weight:600;color:#ecebe6}
+label span{font-weight:400;color:#c6c8cb;font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--lane)}
+input[type=range]:focus-visible{outline:2px solid var(--lane);outline-offset:2px}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.k{background:#1b1e21;border-radius:8px;padding:10px 12px}
+.k b{display:block;font-size:30px;line-height:1.1}
+.k small{color:#a9acb0;font-size:13px}
+.k .c{color:var(--lane)}.k .m{color:#7fb0ff}
+.state{margin-top:10px;font-size:15px;color:#d9dadc}
+.verdict{font-size:18px;color:#ecebe6;max-width:60ch}
+.nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:15px}
+.nav a{color:var(--lane);text-decoration:none;border-bottom:1px solid currentColor}
+.eq{font:500 15px/1.6 "Overpass Mono",Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0 18px;overflow-x:auto;white-space:pre}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td code{font:500 14px "Overpass Mono",Consolas,monospace}
+.p{color:var(--good);font-weight:700;white-space:nowrap}.n{color:var(--bad);font-weight:700;white-space:nowrap}
+.bars{display:grid;gap:8px;margin:12px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(120px,15em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:18px;border-radius:3px}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.alt{background:light-dark(#e6e3db,#1a1c1f)}
+.note{border-left:4px solid var(--lane);padding:2px 0 2px 14px;margin:14px 0}
+.note b{color:var(--laneTx)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar i{grid-column:1/-1;grid-row:2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <h1>Arriving fast pays; arriving late costs both the car and the master</h1>
+  <p class="verdict">Every trip has a deadline of 1.5 × its free-flow time. A car that arrives in the free-flow time earns up to +2.0 for arriving; at the deadline that drops to +1.0, and after it, penalties pile up every second. 30 s past the deadline the run fails and the car resets. The master is scored the same way on the routes it chooses.</p>
+  <div class="grid">
+   <div class="chart" aria-label="Chart of reward against trip time">
+    <svg id="sv" role="img" aria-label="Car and master trip reward against trip time"></svg>
+   </div>
+   <div>
+    <div class="ctl">
+     <label for="ff">Free-flow trip time <span id="ffv"></span>
+      <input id="ff" type="range" min="20" max="120" step="1" value="50"></label>
+     <label for="tt">Actual trip time <span id="ttv"></span>
+      <input id="tt" type="range" min="0" max="100" step="1" value="30"></label>
+    </div>
+    <div class="read">
+     <div class="k"><small>Car: time-dependent reward</small><b class="c" id="rc"></b></div>
+     <div class="k"><small>Master: arrival reward</small><b class="m" id="rm"></b></div>
+    </div>
+    <div class="state" id="st"></div>
+   </div>
+  </div>
+  <nav class="nav"><a href="#car">Car agent rewards</a><a href="#master">Master agent rewards</a><a href="#example">Worked example</a><a href="#why">Why it is set up this way</a></nav>
+ </div>
+</section>
+
+<section class="band" id="car">
+ <div class="wrap">
+  <h2>Car agent: paid to drive well every step, and to arrive soon</h2>
+  <p>Behaviour <code>CarAgent</code>, 3 agents. The physics runs at 50 steps per second and the car acts every step, so a per-step value × 50 is the rate per second of simulated time (time scale doesn't change this).</p>
+
+  <h3>Every step while it has a route</h3>
+  <div class="eq">r_step = 0.004  · clamp(v_path / v_limit, −1, 1)      progress along the route
+       − 0.002  · clamp01(|lateral offset| / 4.5 m)   lane keeping
+       − 0.01   · clamp01((speed − limit) / limit)    speeding (if over the limit)
+       − 0.002                                         off road (minor, no reset)
+       − 0.0005                                       time, always
+       − 0.001                                        late, once past the deadline</div>
+
+  <h3>Events</h3>
+  <div class="eq">Arrival:   r = 1 + 1 · clamp01((1.5 − t/T) / 0.5)     t = trip time, T = free-flow time
+Deadline:  t passes 1.5 · T  →  r = −0.25             once
+Waypoint:  r = +0.05                                  each turn corner / stop line
+Red light: r = −0.5                                   crossing a stop line on red
+Leave road: r = −0.05                                 once per exit; no reset
+Late fail: t passes 1.5 · T + 30 s  →  r = −1          run FAILED, car resets
+Collision: r = −1                                     run FAILED, car resets (car, barrier, building, tree, pole)
+Stuck:     r = −0.5                                   run FAILED, car resets (30 s stopped, not at a light)</div>
+
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Term</th><th>Value</th><th>Per second</th><th>When it applies</th></tr></thead>
+   <tbody id="carT"></tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:28px">Biggest single rewards and penalties a car can get</h3>
+  <div class="bars" id="carB"></div>
+ </div>
+</section>
+
+<section class="band alt" id="master">
+ <div class="wrap">
+  <h2>Master agent: scored on how quickly its cars arrive</h2>
+  <p>Behaviour <code>CityMaster</code>, 1 agent. It only acts when a car needs a route: it picks one of up to 3 candidate routes. Its reward comes from what happens to the cars afterwards.</p>
+  <div class="eq">Arrival:   r = clamp( 2 − t / T_base, −1, 1 )  +  (t ≤ deadline ? 0.5 : 0)
+                  T_base = free-flow time of the ORIGINAL route, before any detour
+Deadline:  when a car passes its deadline  →  r = −0.3 (once)
+Late fail: car 30 s past its deadline  →  r = −0.5 (trip failed)
+Car stuck: r = −0.3
+Episode:   ends every 100 route decisions</div>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Term</th><th>Value</th><th>When it applies</th></tr></thead>
+   <tbody id="masT"></tbody>
+  </table>
+  </div>
+  <div class="note"><b>Detours are judged differently.</b> When the master re-routes a car around a closure, the car's deadline moves out to cover the new route, because the block wasn't the car's fault. The master's arrival score still compares against the original route's time, so slow detours count against the master and it learns to pick the quickest way around.</div>
+ </div>
+</section>
+
+<section class="band" id="example">
+ <div class="wrap">
+  <h2>Worked example: a 50 s trip</h2>
+  <p>Free-flow time T = 50 s, so the deadline is 75 s and the run fails at 105 s. Only the time-dependent terms are shown: progress and waypoint rewards add up to about the same total however long the trip takes.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Trip time</th><th>Car arrival</th><th>Car time + late penalties</th><th>Car total</th><th>Master</th></tr></thead>
+   <tbody id="exT"></tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="why">
+ <div class="wrap">
+  <h2>Why the rewards are balanced this way</h2>
+  <div class="cols">
+   <div>
+    <div class="note"><b>Progress doesn't pay for speed on its own.</b> It is speed ÷ limit per step, so over a whole trip it adds up to about 0.2 × (distance ÷ speed limit), whatever the pace. It teaches the car to move along the route. The arrival bonus and the time penalty are what reward getting there sooner.</div>
+    <div class="note"><b>Cheating doesn't pay.</b> Saving 5 s on a 50 s trip is worth about +0.2 of bonus. One red light costs −0.5 and a crash costs −1 and ends the episode, so running lights or speeding to save time loses reward.</div>
+   </div>
+   <div>
+    <div class="note"><b>Late cars still want to arrive.</b> After the deadline the arrival reward stays +1.0, while each extra second costs 0.075 (time + late penalty). 30 s past the deadline the run fails with −1 and the car resets, so finishing late always beats failing.</div>
+    <div class="note"><b>Off road is minor; hitting things is not.</b> Leaving the road costs −0.05 plus −0.1 per second, with no reset, so the car can recover. Hitting a car, barrier, building, tree or pole fails the run (−1) and resets the car. The car's ray sensors can see trees and poles, so it can learn to avoid them.</div>
+    <div class="note"><b>The car knows its deadline.</b> Two of its 23 observations are the share of its time budget left (1 at the start, 0 at the deadline, negative when late) and a late flag. The master sees the same budget for the car it is routing.</div>
+   </div>
+  </div>
+  <p style="font-size:14px;color:var(--mut)">Values are the defaults in <code>CarAgent.cs</code> and <code>CityMasterAgent.cs</code>; all of them can be changed in the Inspector.</p>
+ </div>
+</section>
+
+<script>
+{
+const SPS=50, DF=1.5;
+const carArr=(t,T)=>1+Math.min(1,Math.max(0,(DF-t/T)/(DF-1)));
+const carLate=(t,T)=>t>DF*T?-0.25-0.001*SPS*(t-DF*T):0;
+const carTime=t=>-0.0005*SPS*t;
+const FAIL=30, failAt=T=>DF*T+FAIL;
+const car=(t,T)=>t>failAt(T)?carTime(failAt(T))+carLate(failAt(T),T)-1:carArr(t,T)+carTime(t)+carLate(t,T);
+const mas=(t,T)=>t>failAt(T)?-0.8:Math.max(-1,Math.min(1,2-t/T))+(t<=DF*T?0.5:-0.3);
+const f=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2);
+
+const carRows=[
+ ['Progress','+0.004 × speed/limit','up to +0.20','Every step; negative if driving backwards along the route',1],
+ ['Waypoint','+0.05','—','Passing each turn corner or stop line',1],
+ ['Arrival','+1.0','—','Reaching the destination',1],
+ ['Speed bonus','+1.0 → 0','—','At arrival: full at free-flow time, 0 at the deadline',1],
+ ['Time','−0.0005','−0.025','Every step with a route',0],
+ ['Missed deadline','−0.25','—','Once, when the trip passes 1.5 × free-flow time',0],
+ ['Late','−0.001','−0.05','Every step after the deadline',0],
+ ['Lane keeping','up to −0.002','up to −0.10','Every step, by distance from the lane centre',0],
+ ['Speeding','up to −0.01','up to −0.50','Every step over the limit',0],
+ ['Off road','−0.002','−0.10','Every step off the road; minor, no reset',0],
+ ['Leave road','−0.05','—','Once each time the car leaves the road',0],
+ ['Late fail','−1.0','—','30 s past the deadline: run fails, car resets',0],
+ ['Red light','−0.5','—','Crossing a stop line on red',0],
+ ['Collision','−1.0','—','Hitting a car, barrier, building, tree or pole: run fails, car resets',0],
+ ['Stuck','−0.5','—','Stopped 30 s with no light or known traffic: run fails, car resets',0]];
+document.getElementById('carT').innerHTML=carRows.map(r=>`<tr><td>${r[0]}</td><td class="${r[4]?'p':'n'}">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const masRows=[
+ ['Arrival speed','−1 to +1','Each arrival: +1 at free-flow time, 0 at 2×, −1 at 3× or slower',1],
+ ['On time','+0.5','Each arrival before the deadline',1],
+ ['Missed deadline','−0.3','Once, when one of its cars passes its deadline',0],
+ ['Trip failed','−0.5','A car is 30 s past its deadline and resets',0],
+ ['Car stuck','−0.3','A car stuck 30 s',0]];
+document.getElementById('masT').innerHTML=masRows.map(r=>`<tr><td>${r[0]}</td><td class="${r[3]?'p':'n'}">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const big=[['Arrival + full speed bonus',2],['Arrival at the deadline',1],['Waypoint',0.05],['Leave the road',-0.05],['Missed deadline',-0.25],['Red light',-0.5],['Stuck (fail)',-0.5],['30 s late (fail)',-1],['Crash: car, block, building, tree, pole (fail)',-1]];
+document.getElementById('carB').innerHTML=big.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.abs(v)/2*100}%;background:var(${v>0?'--good':'--bad'})"></i><em class="${v>0?'p':'n'}">${f(v)}</em></div>`).join('');
+
+document.getElementById('exT').innerHTML=[45,50,60,75,90,106].map(t=>{const T=50;const failed=t>failAt(T);const tp=failed?carTime(failAt(T))+carLate(failAt(T),T)-1:carTime(t)+carLate(t,T);
+ return `<tr><td>${t} s${t<=75?'':failed?' (failed at 105 s)':' (late)'}</td><td>${failed?'none':f(carArr(t,T))}</td><td>${f(tp)}</td><td><b>${f(car(t,T))}</b></td><td>${f(mas(t,T))}</td></tr>`}).join('');
+
+const sv=document.getElementById('sv'), ff=document.getElementById('ff'), tt=document.getElementById('tt');
+function draw(){
+ const T=+ff.value, t=T*(0.6+tt.value/100*1.6);
+ document.getElementById('ffv').textContent=`${T} s (deadline ${(DF*T).toFixed(0)} s)`;
+ document.getElementById('ttv').textContent=`${t.toFixed(0)} s = ${(t/T).toFixed(2)} × free-flow`;
+ const rc=car(t,T), rm=mas(t,T);
+ document.getElementById('rc').textContent=f(rc);
+ document.getElementById('rm').textContent=f(rm);
+ document.getElementById('st').textContent=t<=T?'Arrived at free-flow pace: full speed bonus.':t<=DF*T?`On time: speed bonus ${f(carArr(t,T)-1)}.`:t<=failAt(T)?`Late by ${(t-DF*T).toFixed(0)} s: no bonus, −0.25 once and −0.05 per second for the car; −0.3 for the master.`:`Run FAILED at ${failAt(T).toFixed(0)} s (30 s past the deadline): car −1 and reset, master −0.8 in total.`;
+ const W=sv.clientWidth, H=sv.clientHeight, L=44, R=12, Tp=14, B=34;
+ const x0=0.6*T, x1=2.2*T, y1=2.4, y0=Math.min(-2.6,car(x1,T)-0.3), st=y1-y0>8?2:1;
+ const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>Tp+(y1-v)/(y1-y0)*(H-Tp-B);
+ const path=fn=>{let d='';for(let i=0;i<=240;i++){const v=x0+(x1-x0)*i/240;d+=(i?'L':'M')+X(v).toFixed(1)+','+Y(fn(v)).toFixed(1)}return d};
+ let g='';
+ for(let v=Math.ceil(y0/st)*st;v<=2;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#33383d':'#6b7177'}"/><text x="${L-8}" y="${Y(v)+4}" fill="#a9acb0" font-size="12" text-anchor="end">${v>0?'+'+v:v}</text>`;
+ for(const k of [1,1.5,2])g+=`<text x="${X(k*T)}" y="${H-12}" fill="#a9acb0" font-size="12" text-anchor="middle">${(k*T).toFixed(0)} s</text>`;
+ g+=`<line x1="${X(T)}" x2="${X(T)}" y1="${Tp}" y2="${H-B}" stroke="#43c47c" stroke-dasharray="4 4"/><text x="${X(T)+5}" y="${Tp+12}" fill="#43c47c" font-size="12">free-flow</text>`;
+ g+=`<line x1="${X(DF*T)}" x2="${X(DF*T)}" y1="${Tp}" y2="${H-B}" stroke="#ff6a5a" stroke-dasharray="4 4"/><text x="${X(DF*T)+5}" y="${Tp+12}" fill="#ff6a5a" font-size="12">deadline</text>`;
+ if(failAt(T)<x1)g+=`<line x1="${X(failAt(T))}" x2="${X(failAt(T))}" y1="${Tp}" y2="${H-B}" stroke="#ff6a5a"/><text x="${X(failAt(T))-5}" y="${Tp+26}" fill="#ff6a5a" font-size="12" text-anchor="end">run fails</text>`;
+ g+=`<path d="${path(v=>mas(v,T))}" fill="none" stroke="#7fb0ff" stroke-width="3"/><path d="${path(v=>car(v,T))}" fill="none" stroke="#f2b705" stroke-width="3"/>`;
+ g+=`<text x="${X(1.75*T)}" y="${Y(car(1.75*T,T))+22}" fill="#f2b705" font-size="13" font-weight="700">car</text><text x="${X(1.75*T)}" y="${Y(mas(1.75*T,T))-10}" fill="#7fb0ff" font-size="13" font-weight="700">master</text>`;
+ g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-B}" stroke="#ecebe6" stroke-opacity=".5"/><circle cx="${X(t)}" cy="${Y(rc)}" r="6" fill="#f2b705" stroke="#1b1e21" stroke-width="2"/><circle cx="${X(t)}" cy="${Y(rm)}" r="6" fill="#7fb0ff" stroke="#1b1e21" stroke-width="2"/>`;
+  sv.innerHTML=g;
+}
+ff.addEventListener('input',draw); tt.addEventListener('input',draw);
+const ro=new ResizeObserver(draw); ro.observe(sv);
+}
+</script>
+</body>
+</html>

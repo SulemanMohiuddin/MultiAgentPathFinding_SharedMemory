@@ -1,0 +1,10 @@
+# Binary assets: never diff or merge
+*.onnx binary
+*.nn binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.zip binary
+*.fbx binary
