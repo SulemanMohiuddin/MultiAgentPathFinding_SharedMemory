@@ -246,30 +246,61 @@ namespace MapfV2.EditorTools
         const float LegacyCell = NewRobotDiameter / 4f; // a quarter robot width per cell (planning only), in new metres
 
         /// <summary>
-        /// Rasterises the old maze prefabs (Assets/Maps/MapN.prefab) into fixed layouts for Map Type = Legacy.
+        /// The six base maps of the original study, named in the order of the results folders
+        /// (Dynamic Env, Map 2 ... Map 6). The source prefab names do not follow that order, so the
+        /// mapping was made from the pictures of each map.
+        /// </summary>
+        static readonly (string name, string prefab)[] BaseMaps =
+        {
+            ("Map1", "Assets/Prefabs/env 1.prefab"), // empty room with one moving block ("Dynamic Env")
+            ("Map2", "Assets/Maps/Map2.prefab"),     // thin-wall maze
+            ("Map3", "Assets/Maps/Map5.prefab"),     // blocky maze
+            ("Map4", "Assets/Maps/Map3.prefab"),     // scattered blocks
+            ("Map5", "Assets/Maps/Map6.prefab"),     // zig-zag corridor
+            ("Map6", "Assets/Maps/Map4.prefab"),     // grid of rooms
+        };
+
+        /// <summary>
+        /// Rasterises the six base maps into fixed layouts for Map Type = Legacy (Resources/MapfLegacyMaps/MapN.txt).
         /// The layout is scaled so that the old robot-to-corridor proportions are kept for the new 0.7 m robots.
+        /// Moving blocks (MovingObs1) become 'mover' lines instead of walls.
         /// </summary>
         [MenuItem("Tools/MAPF v2/Import Old Maps as Fixed Layouts")]
         public static void ImportOldMaps()
         {
             Folder("Assets", "MAPFv2"); Folder(Root, "Resources"); Folder(Root + "/Resources", "MapfLegacyMaps");
+            foreach (var old in AssetDatabase.FindAssets("t:TextAsset", new[] { Root + "/Resources/MapfLegacyMaps" }))
+                AssetDatabase.DeleteAsset(AssetDatabase.GUIDToAssetPath(old));
             float oldDiam = OldRobotDiameter();
             float scale = NewRobotDiameter / oldDiam;
             float res = LegacyCell / scale; // old metres per cell
+            const float OldRobotSpeed = 4f, NewRobotSpeed = 2f; // moving blocks keep their speed relative to the robots
             int done = 0;
-            foreach (var guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Maps" }))
+            foreach (var (name, path) in BaseMaps)
             {
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                var name = Path.GetFileNameWithoutExtension(path);
+                if (!File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", path))))
+                { Debug.LogWarning($"[MAPFv2] {name}: {path} not found, skipped"); continue; }
                 var root = PrefabUtility.LoadPrefabContents(path);
                 try
                 {
                     var boxes = new List<BoxCollider>();
+                    var movers = new List<(BoxCollider box, Vector3 a, Vector3 b, float speed)>();
                     foreach (var bc in root.GetComponentsInChildren<BoxCollider>(true))
                     {
                         var go = bc.gameObject;
                         bool isWall = go.CompareTag("walls") || go.name.ToLowerInvariant().Contains("wall");
-                        if (isWall) boxes.Add(bc); // the old walls are triggers (OnTriggerEnter)
+                        if (!isWall) continue;
+                        var mov = go.GetComponent("MovingObs1") as MonoBehaviour;
+                        if (mov != null)
+                        {
+                            var so = new SerializedObject(mov);
+                            var pa = so.FindProperty("pointA").objectReferenceValue as Transform;
+                            var pb = so.FindProperty("pointB").objectReferenceValue as Transform;
+                            float sp = so.FindProperty("speed").floatValue;
+                            if (pa != null && pb != null) movers.Add((bc, pa.position, pb.position, sp));
+                            continue;
+                        }
+                        boxes.Add(bc); // the old walls are triggers (OnTriggerEnter)
                     }
                     if (boxes.Count == 0) { Debug.LogWarning($"[MAPFv2] {name}: no wall colliders, skipped"); continue; }
 
@@ -327,10 +358,19 @@ namespace MapfV2.EditorTools
                         for (int x = 0; x < W; x++) sb.Append(blocked[x, y] ? '#' : '.');
                         sb.AppendLine();
                     }
+                    foreach (var m in movers)
+                    {
+                        var ls = m.box.transform.lossyScale;
+                        float sx = Mathf.Abs(m.box.size.x * ls.x) * scale, sz = Mathf.Abs(m.box.size.z * ls.z) * scale;
+                        float yaw = m.box.transform.rotation.eulerAngles.y;
+                        float speed = m.speed * NewRobotSpeed / OldRobotSpeed;
+                        sb.AppendLine("mover=" + string.Join(",", new[] { (m.a.x - cxOld) * scale, (m.a.z - czOld) * scale,
+                            (m.b.x - cxOld) * scale, (m.b.z - czOld) * scale, sx, sz, yaw, speed }.Select(v => v.ToString("0.####", inv))));
+                    }
                     var outPath = $"{Root}/Resources/MapfLegacyMaps/{name}.txt";
                     File.WriteAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "..", outPath)), sb.ToString());
                     var g = new GridMap(blocked, LegacyCell);
-                    Debug.Log($"[MAPFv2] {name}: {boxes.Count} walls, {W}x{H} cells of {LegacyCell} m " +
+                    Debug.Log($"[MAPFv2] {name} (from {Path.GetFileNameWithoutExtension(path)}): {boxes.Count} walls, {movers.Count} moving, {W}x{H} cells of {LegacyCell} m " +
                               $"(old extent {maxX - minX:0.0} x {maxZ - minZ:0.0} m), {g.Free.Count} free cells after robot-width inflation");
                     done++;
                 }

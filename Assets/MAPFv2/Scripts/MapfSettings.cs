@@ -137,7 +137,7 @@ namespace MapfV2
         {
             numRobots = Mathf.Clamp(Mathf.RoundToInt(Get("num_robots")), 1, MaxRobots);
             mapType = (MapType)Mathf.Clamp(Mathf.RoundToInt(Get("map_type")), 0, 5);
-            legacyMap = Mathf.Clamp(Mathf.RoundToInt(Get("legacy_map")), 1, 99);
+            legacyMap = Mathf.Clamp(Mathf.RoundToInt(Get("legacy_map")), 0, 99); // 0 = a different base map each episode
             gridSize = Mathf.Clamp(Mathf.RoundToInt(Get("grid_size")), 8, 24);
             obstacleDensity = Mathf.Clamp(Get("obstacle_density"), 0f, 0.4f);
             taskMode = (TaskMode)Mathf.Clamp(Mathf.RoundToInt(Get("task_mode")), 0, 1);

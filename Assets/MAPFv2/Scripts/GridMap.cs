@@ -58,6 +58,7 @@ namespace MapfV2
             {
                 var l = raw.Trim();
                 if (l.Length == 0) continue;
+                if (l.StartsWith("mover=")) continue; // moving blocks are read by the arena
                 if (l.StartsWith("box="))
                 {
                     var f = l.Substring(4).Split(',');

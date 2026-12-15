@@ -18,7 +18,7 @@ signal (§3.1), intent waypoints (§4) and metrics.
 |---|---|---|---|
 | Warehouse, Maze, Rooms, Random obstacles | 1.5 m | `grid_size` × `grid_size` (training: 12) | procedural, from a map seed |
 | Mixed | 1.5 m | as above | one of the four families above, chosen by the map seed |
-| Legacy 2–7 | 0.175 m (planning only) | 98 × 95 | the six maze maps of the original study (§1.2) |
+| Base maps 1–6 | 0.175 m (planning only) | 98 × 95 | the six maps of the original study (§1.2) |
 
 **Seeds.** Training episodes draw map seeds from [0, 999 999]. Evaluation uses map seeds
 1 000 000 + *i* for episode *i* (held-out maps, `map_split = 1`). The evaluation seed (`eval_seed`)
@@ -30,14 +30,36 @@ Robots are discs of radius *r* = 0.35 m. For planning, each wall cell is inflate
 4-connected free region is kept. The robot's planning cell is the cell under its centre. If that
 cell lies inside the margin (the robot is touching a wall), the nearest free cell is used.
 
-### 1.2 Legacy maps
-`Tools > MAPF v2 > Import Old Maps` reads `Assets/Maps/Map2–7.prefab`. It keeps every BoxCollider
-tagged `walls` or named `wall*`. Each map is then scaled by 0.70 / 0.52 = 1.35, the ratio of the new
-robot diameter (0.70 m) to the old agent diameter (0.52 m). This keeps the same corridor-to-robot
-ratio. The original wall boxes are drawn as they were. For planning, each box is rasterised at
-0.175 m: a cell is a wall when at least 4 of 16 sample points fall inside a box. Re-rasterising the
-saved boxes reproduces the saved grid exactly (0 disagreeing cells on all six maps). A legacy map
-is the same map every episode (map seed = −*n*). Only spawn points and goals change.
+### 1.2 Base maps (the original study's six maps)
+`Tools > MAPF v2 > Import Old Maps` writes `Resources/MapfLegacyMaps/Map1–6.txt`. The maps are named
+in the order of the original results, and the mapping was made from pictures of each map, because
+the old prefab names do not follow that order:
+
+| Base map | Layout | Source prefab |
+|---|---|---|
+| Map1 | empty room with one moving block | `Prefabs/env 1` |
+| Map2 | thin-wall maze | `Maps/Map2` |
+| Map3 | blocky maze | `Maps/Map5` |
+| Map4 | scattered blocks | `Maps/Map3` |
+| Map5 | zig-zag corridor | `Maps/Map6` |
+| Map6 | grid of rooms | `Maps/Map4` |
+
+How the maps are converted:
+- The importer keeps every BoxCollider tagged `walls` or named `wall*`.
+- Each map is scaled by 0.70 / 0.52 = 1.35, the ratio of the new robot diameter (0.70 m) to the old
+  agent diameter (0.52 m). This keeps the same corridor-to-robot ratio.
+- The original wall boxes are drawn as they were. For planning, each box is rasterised at 0.175 m:
+  a cell is a wall when at least 4 of 16 sample points fall inside a box. Re-rasterising the saved
+  boxes reproduces the saved grid exactly.
+- Map1's moving block (`MovingObs1`) patrols between its two original end points at the same size,
+  after the same scaling.
+  - Its speed keeps the old ratio to the robots: the old robots and the old block both moved at
+    4 units/s, so both now move at 2 m/s.
+  - It is a moving obstacle (−0.3 on contact). Robots and goals are never placed on its track.
+- `map_type 5` with `legacy_map N` always uses Map *N*. With `legacy_map 0`, every training episode
+  draws one of the six maps at random, and evaluation cycles through them in order, so each map gets
+  the same number of episodes.
+- The map is the same every time; only spawn points and goals change.
 
 ### 1.3 Spawning and goals
 Spawn points and goals are free cells at least 1.2 m apart, so no two robots or goals overlap at
@@ -88,8 +110,8 @@ Two discrete branches, no masking:
 - During robot training goals are assigned at random (`assigner = 0`). The robot policy is
   therefore not tuned to any assignment method; every assigner is evaluated with the same frozen
   robots.
-- The Phase 0 replication (`config/MAPFv2_Robots_LegacyMap5.yaml`) uses the same settings with
-  2 robots on legacy Map 5 and a budget of 2 × 10⁶ steps.
+- C1 on the base maps (`config/MAPFv2_C1_BaseMaps.yaml`) uses the same settings with 2 robots, no
+  communication, and all six base maps in rotation (`legacy_map 0`), with one shared policy.
 
 ## 3. Robot observations
 
@@ -252,18 +274,16 @@ All conditions share:
 ## 10. Phase 0 checks (scripted path-follower, no learning)
 
 These numbers check the pipeline and give a non-learned reference. They are not results for the
-paper's method. Setup: 16 held-out episodes per row, evaluation seed 1, 2 robots on each legacy
-map, 4 robots on Mixed.
+paper's method. Setup: 16 episodes per map, evaluation seed 1, 2 robots, no communication.
 
-| Map | Success | Deadlock | Wall contacts / ep | Robot contacts / ep | Makespan |
-|---|---|---|---|---|---|
-| Legacy 2 | 0.81 | 0.19 | 0.6 | 0.31 | 11.3 s |
-| Legacy 3 | 1.00 | 0.00 | 0.2 | 0.06 | 6.8 s |
-| Legacy 4 | 0.88 | 0.12 | 0.7 | 0.44 | 11.6 s |
-| Legacy 5 | 0.50 | 0.44 | 2.2 | 0.94 | 20.0 s |
-| Legacy 6 | 0.94 | 0.06 | 0.4 | 0.31 | 10.6 s |
-| Legacy 7 | 1.00 | 0.00 | 0.0 | 0.06 | 5.7 s |
-| Mixed (4 robots) | 0.94 | 0.06 | 0.3 | 0.75 | 10.6 s |
+| Base map | Success | Deadlock | Wall contacts / ep | Robot contacts / ep | Moving-block contacts / ep | Makespan |
+|---|---|---|---|---|---|---|
+| Map1 | 1.00 | 0.00 | 0.0 | 0.06 | 0.12 | 5.8 s |
+| Map2 | 0.81 | 0.19 | 0.6 | 0.31 | – | 11.3 s |
+| Map3 | 0.50 | 0.44 | 2.2 | 0.94 | – | 20.0 s |
+| Map4 | 1.00 | 0.00 | 0.2 | 0.06 | – | 6.8 s |
+| Map5 | 0.94 | 0.06 | 0.4 | 0.31 | – | 10.6 s |
+| Map6 | 0.88 | 0.12 | 0.7 | 0.44 | – | 11.6 s |
 
-The scripted follower has no coordination, so on Map 5 it fails mostly when two robots meet
-head-on in a single-lane corridor. That gap is the one the learned policies have to close.
+The scripted follower has no coordination, so on the blocky maze (Map3) it fails mostly when two
+robots meet head-on in a single-lane corridor. That gap is the one the learned policies have to close.

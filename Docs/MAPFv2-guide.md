@@ -93,8 +93,13 @@ without a trainer. The run stops itself and the CSV is in `EvalLogs/`. Untick Ev
 .\mapf_tools\train.ps1 -Config config\MAPFv2_Robots_NoComm.yaml -RunId MapfR_NoComm_s1 -Seed 1 -Build -NumEnvs 4
 ```
 
-### Old maps (Phase 0 exit check)
-`Tools > MAPF v2 > Import Old Maps as Fixed Layouts` turns `Assets/Maps/Map2–7` into
-`Resources/MapfLegacyMaps/MapN.txt`. Select one with `map_type 5` and `legacy_map N`.
-`config/MAPFv2_Robots_LegacyMap5.yaml` re-runs the original Map 5 with 2 robots through the new
-pipeline.
+### Base maps (C1)
+`Tools > MAPF v2 > Import Old Maps as Fixed Layouts` writes the original study's six maps as
+`Resources/MapfLegacyMaps/Map1–6.txt` (Map1 is the empty room with the moving block; see the method
+spec §1.2 for the full list). Select one with `map_type 5` and `legacy_map N`, or use
+`legacy_map 0` to rotate through all six. `config/MAPFv2_C1_BaseMaps.yaml` trains C1 with 2 robots
+and one shared policy on all six maps:
+
+```powershell
+.\mapf_tools\train.ps1 -Config config\MAPFv2_C1_BaseMaps.yaml -RunId MapfC1_Base_s1 -Seed 1 -Build -NumEnvs 4
+```

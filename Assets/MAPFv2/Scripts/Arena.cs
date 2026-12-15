@@ -64,9 +64,54 @@ namespace MapfV2
         float assignCost, assignCostOpt, freeFlowSoc, assignMs;
         int masterDecisions, masterAgree, goalsDone, tasksCreated;
         static int arenaCount, finishedArenas;
-        GridMap legacyCache; int legacyCacheId = -1;
-        readonly List<Vector4> legacyBoxes = new List<Vector4>();
-        readonly List<float> legacyYaws = new List<float>();
+        /// <summary>A fixed base map (Resources/MapfLegacyMaps/MapN.txt), parsed once.</summary>
+        class LegacyMap
+        {
+            public GridMap grid;
+            public readonly List<Vector4> boxes = new List<Vector4>();
+            public readonly List<float> yaws = new List<float>();
+            public readonly List<Mover> movers = new List<Mover>();
+        }
+        struct Mover { public Vector3 a, b; public Vector2 size; public float yaw, speed; }
+        static readonly Dictionary<int, LegacyMap> legacyMaps = new Dictionary<int, LegacyMap>();
+        static int legacyMapCount = -1;
+        LegacyMap legacy; int legacyMapUsed;
+        Vector3[] obstacleDefaultScale;
+
+        /// <summary>Number of imported base maps (Map1..MapN, consecutive).</summary>
+        static int LegacyMapCount()
+        {
+            if (legacyMapCount < 0)
+            {
+                legacyMapCount = 0;
+                while (Resources.Load<TextAsset>($"MapfLegacyMaps/Map{legacyMapCount + 1}") != null) legacyMapCount++;
+            }
+            return legacyMapCount;
+        }
+
+        static LegacyMap LoadLegacy(int id)
+        {
+            if (legacyMaps.TryGetValue(id, out var m)) return m;
+            var txt = Resources.Load<TextAsset>($"MapfLegacyMaps/Map{id}");
+            if (txt == null) return null;
+            m = new LegacyMap();
+            m.grid = new GridMap(GridMap.Parse(txt.text, out var cell, m.boxes, m.yaws), cell);
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            foreach (var raw in txt.text.Split('\n'))
+            {
+                var l = raw.Trim();
+                if (!l.StartsWith("mover=")) continue;
+                var f = l.Substring(6).Split(',');
+                float P(int i) => float.Parse(f[i], inv);
+                m.movers.Add(new Mover
+                {
+                    a = new Vector3(P(0), 0.5f, P(1)), b = new Vector3(P(2), 0.5f, P(3)),
+                    size = new Vector2(P(4), P(5)), yaw = P(6), speed = P(7)
+                });
+            }
+            legacyMaps[id] = m;
+            return m;
+        }
 
         // ------------------------------------------------------------------------------
         void Start()
@@ -191,22 +236,21 @@ namespace MapfV2
             {
                 // fixed layout of an old maze (same map in training and evaluation: a replication, not a generalisation test)
                 mapTypeUsed = MapType.Legacy;
-                if (legacyCache == null || legacyCacheId != S.legacyMap)
+                // legacy_map 0: a different base map every episode (one shared policy over all of them);
+                // in evaluation the maps are cycled in order so every map gets the same number of episodes
+                int n = Mathf.Max(1, LegacyMapCount());
+                legacyMapUsed = S.legacyMap > 0 ? S.legacyMap
+                              : S.evalMode ? 1 + evalIndex % n : 1 + rng.Next(n);
+                legacy = LoadLegacy(legacyMapUsed);
+                if (legacy == null)
                 {
-                    var txt = Resources.Load<TextAsset>($"MapfLegacyMaps/Map{S.legacyMap}");
-                    if (txt == null)
-                    {
-                        Debug.LogError($"[MAPFv2] Legacy map Map{S.legacyMap} not imported (Tools > MAPF v2 > Import Old Maps)");
-                        S.mapType = MapType.Mixed;
-                        BuildMap(S);
-                        return;
-                    }
-                    legacyBoxes.Clear(); legacyYaws.Clear();
-                    legacyCache = new GridMap(GridMap.Parse(txt.text, out var legacyCell, legacyBoxes, legacyYaws), legacyCell);
-                    legacyCacheId = S.legacyMap;
+                    Debug.LogError($"[MAPFv2] Base map Map{legacyMapUsed} not imported (Tools > MAPF v2 > Import Old Maps)");
+                    S.mapType = MapType.Mixed;
+                    BuildMap(S);
+                    return;
                 }
-                Grid = legacyCache;
-                mapSeed = -S.legacyMap;
+                Grid = legacy.grid;
+                mapSeed = -legacyMapUsed;
             }
             else
                 for (int attempt = 0; attempt < 10; attempt++)
@@ -218,13 +262,13 @@ namespace MapfV2
                 }
             float cs = Grid.Cell;
             int k = 0;
-            if (mapTypeUsed == MapType.Legacy && legacyBoxes.Count > 0)
+            if (mapTypeUsed == MapType.Legacy && legacy.boxes.Count > 0)
             {
                 // old maps: draw the original wall boxes; the grid is only used for planning
-                for (int i = 0; i < legacyBoxes.Count; i++)
+                for (int i = 0; i < legacy.boxes.Count; i++)
                 {
-                    var b = legacyBoxes[i];
-                    PlaceWall(k++, new Vector3(b.x, 0.5f, b.y), new Vector3(b.z, 1f, b.w), legacyYaws[i]);
+                    var b = legacy.boxes[i];
+                    PlaceWall(k++, new Vector3(b.x, 0.5f, b.y), new Vector3(b.z, 1f, b.w), legacy.yaws[i]);
                 }
                 // outer frame so nothing leaves the grid
                 float hw = Grid.W * cs * 0.5f, hh = Grid.H * cs * 0.5f;
@@ -264,13 +308,37 @@ namespace MapfV2
             if (!w.activeSelf) w.SetActive(true);
         }
 
+        bool HasMovers => mapTypeUsed == MapType.Legacy && legacy != null && legacy.movers.Count > 0;
+
         void SetupObstacles(MapfSettings S, List<Vector2Int> cells, int start)
         {
+            if (obstacleDefaultScale == null)
+            {
+                obstacleDefaultScale = new Vector3[obstacles.Count];
+                for (int k = 0; k < obstacles.Count; k++) obstacleDefaultScale[k] = obstacles[k].transform.localScale;
+            }
             int used = 0;
             for (int k = 0; k < obstacles.Count; k++)
             {
                 var o = obstacles[k];
                 bool placed = false;
+                o.transform.localScale = obstacleDefaultScale[k];
+                o.transform.localRotation = Quaternion.identity;
+                if (HasMovers)
+                {
+                    // the base map's own moving blocks, exactly as in the original scene
+                    if (k < legacy.movers.Count)
+                    {
+                        var m = legacy.movers[k];
+                        if (!o.gameObject.activeSelf) o.gameObject.SetActive(true);
+                        o.transform.localScale = new Vector3(m.size.x, 1f, m.size.y);
+                        o.transform.localRotation = Quaternion.Euler(0f, m.yaw, 0f);
+                        o.Setup(transform, m.a, m.b, m.speed);
+                        used++;
+                    }
+                    else if (o.gameObject.activeSelf) o.gameObject.SetActive(false);
+                    continue;
+                }
                 if (k < S.dynObstacles)
                     for (int tries = 0; tries < 30 && !placed; tries++)
                     {
@@ -293,6 +361,21 @@ namespace MapfV2
 
         const float MinSeparation = 1.2f; // metres between spawn points, goals and robots at reset
 
+        /// <summary>True if p is on (or next to) the path swept by one of the base map's moving blocks.</summary>
+        bool NearMoverTrack(Vector3 p)
+        {
+            if (!HasMovers) return false;
+            foreach (var m in legacy.movers)
+            {
+                var a = new Vector2(m.a.x, m.a.z); var b = new Vector2(m.b.x, m.b.z); var q = new Vector2(p.x, p.z);
+                var ab = b - a;
+                float t = ab.sqrMagnitude > 1e-6f ? Mathf.Clamp01(Vector2.Dot(q - a, ab) / ab.sqrMagnitude) : 0f;
+                float half = 0.5f * Mathf.Max(m.size.x, m.size.y);
+                if ((a + t * ab - q).magnitude < half + 0.6f) return true;
+            }
+            return false;
+        }
+
         List<Vector2Int> SpacedCells(System.Random r)
         {
             var all = new List<Vector2Int>(Grid.Free);
@@ -303,6 +386,7 @@ namespace MapfV2
             foreach (var c in all)
             {
                 var p = Grid.CellToLocal(c);
+                if (NearMoverTrack(p)) continue;
                 bool ok = true;
                 foreach (var q in pts) if ((p - q).sqrMagnitude < MinSeparation * MinSeparation) { ok = false; break; }
                 if (!ok) continue;
@@ -632,7 +716,7 @@ namespace MapfV2
                 ["arena"] = arenaIndex.ToString(),
                 ["episode"] = S.evalMode ? evalIndex.ToString() : episodesRun.ToString(),
                 ["split"] = S.evalMode ? (S.mapSplit == 1 ? "test" : "train") : "train",
-                ["map_type"] = mapTypeUsed == MapType.Legacy ? $"Legacy{S.legacyMap}" : mapTypeUsed.ToString(),
+                ["map_type"] = mapTypeUsed == MapType.Legacy ? $"Base{legacyMapUsed}" : mapTypeUsed.ToString(),
                 ["map_seed"] = mapSeed.ToString(),
                 ["grid_size"] = S.gridSize.ToString(),
                 ["num_robots"] = ActiveRobots.ToString(),

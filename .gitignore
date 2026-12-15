@@ -30,3 +30,7 @@ __pycache__/
 # Training outputs: too large for git; archive separately (e.g. Zenodo). The run records in runs/
 # and the evaluation CSVs in EvalLogs/ are tracked.
 /results/
+
+# ML-Agents run timers (regenerated every run)
+/Assets/ML-Agents/Timers/
+/Assets/ML-Agents/Timers.meta
