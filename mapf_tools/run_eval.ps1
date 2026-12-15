@@ -21,6 +21,9 @@ param(
     [int]$DynObstacles = 0,
     [double]$ActionNoise = 0,
     [double]$DelayProb = 0,
+    [int]$MapType = 4,          # 4 mixed procedural maps, 5 base maps of the original study
+    [int]$LegacyMap = 0,        # with MapType 5: 1-6 one base map, 0 cycle through all of them
+    [string]$LogDir = "EvalLogs", # where the CSVs are kept (relative to the project), e.g. experiments\C1\eval
     [string]$Exe = "$PSScriptRoot\..\Builds\MAPFv2\MAPFv2.exe",
     [switch]$AllowDirty
 )
@@ -29,14 +32,15 @@ $ErrorActionPreference = 'Stop'
 if (-not (Test-Path $Exe)) { throw "Build not found: $Exe (Tools > MAPF v2 > Build Player)" }
 $git = Assert-CleanTree -AllowDirty:$AllowDirty
 $buildLogs = Join-Path (Split-Path $Exe) 'EvalLogs'
-$projectLogs = Join-Path (Get-ProjectRoot) 'EvalLogs'
+$projectLogs = if ([IO.Path]::IsPathRooted($LogDir)) { $LogDir } else { Join-Path (Get-ProjectRoot) $LogDir }
+$logRel = $LogDir.Replace('\', '/').TrimEnd('/')
 New-Item -ItemType Directory -Force $projectLogs | Out-Null
 foreach ($s in $EvalSeeds) {
     $a = @('-batchmode', '-nographics', '-mapf_eval',
         '-condition', ('"' + $Condition + '"'), '-assigner', $Assigner, '-comm_mode', $CommMode,
         '-robot_model', ('"' + $RobotModel + '"'), '-num_robots', $NumRobots, '-eval_episodes', $Episodes,
         '-eval_seed', $s, '-task_mode', $TaskMode, '-map_split', $MapSplit, '-git_commit', $git.Commit,
-        '-dyn_obstacles', $DynObstacles,
+        '-dyn_obstacles', $DynObstacles, '-map_type', $MapType, '-legacy_map', $LegacyMap,
         '-action_noise', $ActionNoise.ToString([Globalization.CultureInfo]::InvariantCulture),
         '-delay_prob', $DelayProb.ToString([Globalization.CultureInfo]::InvariantCulture),
         '-logFile', ('"' + (Join-Path (Split-Path $Exe) "eval_$($Condition)_$s.log") + '"'))
@@ -48,10 +52,11 @@ foreach ($s in $EvalSeeds) {
     Write-Host "  exit code $($p.ExitCode)"
     $new = @(Get-ChildItem $buildLogs -Filter *.csv -ErrorAction SilentlyContinue | Where-Object { $before -notcontains $_.FullName })
     $copied = @()
-    foreach ($f in $new) { Copy-Item $f.FullName $projectLogs; $copied += "EvalLogs/$($f.Name)" }
+    foreach ($f in $new) { Copy-Item $f.FullName $projectLogs; $copied += "$logRel/$($f.Name)" }
     $rec = [ordered]@{
         kind = 'eval'; condition = $Condition; eval_seed = $s; episodes = $Episodes; num_robots = $NumRobots
         assigner = $Assigner; comm_mode = $CommMode; task_mode = $TaskMode; map_split = $MapSplit
+        map_type = $MapType; legacy_map = $LegacyMap
         dyn_obstacles = $DynObstacles; action_noise = $ActionNoise; delay_prob = $DelayProb
         robot_model = $RobotModel; master_model = $MasterModel
         git_commit = $git.Commit; git_dirty = $git.Dirty; versions = (Get-Versions)
