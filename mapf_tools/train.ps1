@@ -62,7 +62,9 @@ $consoleLog = Join-Path $logDir "$recName.log"
 $code = 1
 try {
     $ErrorActionPreference = 'Continue'
-    & "$root\venv\Scripts\mlagents-learn.exe" @learnArgs 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $consoleLog
+    Set-Content -Path $consoleLog -Value $null -Encoding utf8
+    & "$root\venv\Scripts\mlagents-learn.exe" @learnArgs 2>&1 | ForEach-Object {
+        $line = "$_"; $line; Add-Content -Path $consoleLog -Value $line -Encoding utf8 }
     $code = $LASTEXITCODE
 }
 finally {
