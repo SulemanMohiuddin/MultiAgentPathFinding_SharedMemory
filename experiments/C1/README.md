@@ -24,32 +24,32 @@ held-out procedural maps.
 
 ## Maps
 
-- **Original** is the map as it appeared in the original study.
-- **Recreated** is the map in the new simulation, scaled ×1.35 so the robots fit the corridors in
-  the same proportion (§1.2).
-  - Red: walls.
-  - Grey band: the robot-width margin the planner keeps from walls.
-  - Orange: Map1's moving block and its track.
-- To redraw the recreated maps:
-  `venv\Scripts\python.exe mapf_tools\render_maps.py experiments\C1\maps`
+These images are top-down renders from the simulation, captured by the built player itself.
+- What they show:
+  - grey: walls;
+  - red and blue spheres: the 2 robots;
+  - discs: each robot's goal, in the robot's colour;
+  - orange (Map1): the moving block.
+- When: robots and goals as placed by evaluation seed 1, 1.5 s into the episode.
+- Scale: the maps are the original study's maps scaled ×1.35, so the robots fit the corridors in the
+  same proportion as before (method spec §1.2). Each is about 17 m × 17 m.
+- To re-capture after the simulation changes (rebuild the player first):
+  `.\mapf_tools\capture_maps.ps1`
 
-| Map | Original | Recreated | Layout |
-|---|---|---|---|
-| **Map1** | <img src="maps/map1_original.png" width="200"> | <img src="maps/map1_recreated.png" width="200"> | Empty room with one moving block that patrols top to bottom at robot speed (2 m/s) |
-| **Map2** | <img src="maps/map2_original.png" width="200"> | <img src="maps/map2_recreated.png" width="200"> | Thin-wall maze |
-| **Map3** | <img src="maps/map3_original.png" width="200"> | <img src="maps/map3_recreated.png" width="200"> | Blocky maze with single-lane corridors |
-| **Map4** | <img src="maps/map4_original.png" width="200"> | <img src="maps/map4_recreated.png" width="200"> | Scattered blocks |
-| **Map5** | <img src="maps/map5_original.png" width="200"> | <img src="maps/map5_recreated.png" width="200"> | Zig-zag corridor |
-| **Map6** | <img src="maps/map6_original.png" width="200"> | <img src="maps/map6_recreated.png" width="200"> | Grid of rooms with doorways |
+| | | |
+|:---:|:---:|:---:|
+| <img src="maps/map1.png" width="260"><br>**Map1**: empty room, one moving block patrolling top to bottom at robot speed | <img src="maps/map2.png" width="260"><br>**Map2**: thin-wall maze | <img src="maps/map3.png" width="260"><br>**Map3**: blocky maze with single-lane corridors |
+| <img src="maps/map4.png" width="260"><br>**Map4**: scattered blocks | <img src="maps/map5.png" width="260"><br>**Map5**: zig-zag corridor | <img src="maps/map6.png" width="260"><br>**Map6**: grid of rooms with doorways |
 
-Every recreated map is 98 × 95 planning cells of 0.175 m (about 17 m × 17 m).
+The pictures of the same maps from the original study are kept in `maps/original/` for comparison.
 
 ## Folder layout
 
 ```
 experiments/C1/
 ├── README.md        this file
-├── maps/            original and recreated map images
+├── maps/            mapN.png: top-down renders from the simulation
+│   └── original/    the same maps as pictured in the original study
 ├── training/        one folder per training run (filled by collect_run.py)
 │   └── MapfC1_Base_s<seed>/
 │       ├── Robot.onnx           final shared policy

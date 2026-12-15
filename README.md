@@ -17,9 +17,9 @@ This is a multi-robot path-finding simulation in Unity, trained with ML-Agents.
 | C4 | as C3, congestion-aware assignment | planned | – |
 | C5 | as C3, learned assignment (master policy) | planned | – |
 
-C1 uses the six maps of the original study:
+C1 uses the six maps of the original study (top-down renders from the simulation, 2 robots and their goals):
 
-<img src="experiments/C1/maps/map1_original.png" width="120"> <img src="experiments/C1/maps/map2_original.png" width="120"> <img src="experiments/C1/maps/map3_original.png" width="120"> <img src="experiments/C1/maps/map4_original.png" width="120"> <img src="experiments/C1/maps/map5_original.png" width="120"> <img src="experiments/C1/maps/map6_original.png" width="120">
+<img src="experiments/C1/maps/map1.png" width="150"> <img src="experiments/C1/maps/map2.png" width="150"> <img src="experiments/C1/maps/map3.png" width="150"> <img src="experiments/C1/maps/map4.png" width="150"> <img src="experiments/C1/maps/map5.png" width="150"> <img src="experiments/C1/maps/map6.png" width="150">
 
 ## Repository layout
 
@@ -27,7 +27,7 @@ C1 uses the six maps of the original study:
 |---|---|
 | `Assets/MAPFv2/` | the simulation: robots, arena, maps, shared memory, assigners, editor tools |
 | `config/` | trainer configurations, one per condition |
-| `mapf_tools/` | scripts: tagged training (`train.ps1`), evaluation (`run_eval.ps1`), run collection, analysis, map rendering |
+| `mapf_tools/` | scripts: tagged training (`train.ps1`), evaluation (`run_eval.ps1`), run collection, analysis, map capture (`capture_maps.ps1`) |
 | `experiments/` | one folder per condition: maps, kept training runs, evaluation CSVs, results |
 | `runs/` | run records, one JSON file per run: commit, config hash, seed, command, versions |
 | `Docs/MAPFv2-method.md` | the exact method: observations, actions, rewards, network, metrics |
