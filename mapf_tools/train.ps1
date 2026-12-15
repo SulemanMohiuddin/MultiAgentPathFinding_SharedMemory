@@ -52,8 +52,22 @@ $recName = if ($Resume) { "$RunId.resume-$((Get-Date).ToString('yyyyMMdd-HHmmss'
 $path = Write-RunRecord $recName $record
 Write-Host "Run record: $path (commit $($git.Short)$(if ($git.Dirty) { ', DIRTY' }))"
 
-& "$root\venv\Scripts\mlagents-learn.exe" @learnArgs
-$code = $LASTEXITCODE
-$record.finished = (Get-Date).ToString('s'); $record.exit_code = $code
-Write-RunRecord $recName $record | Out-Null
-Write-Host "mlagents-learn exited with code $code. Commit runs\$recName.json to keep the record."
+# mlagents-learn and PyTorch print warnings on stderr. With ErrorActionPreference = Stop, Windows
+# PowerShell 5.1 turns those into a terminating error, so run the trainer with Continue and keep stderr
+# as plain text. The console output is kept in results\_console\<record name>.log (not inside
+# results\<RunId>, which mlagents-learn requires not to exist for a new run).
+$logDir = Join-Path $root 'results\_console'
+New-Item -ItemType Directory -Force $logDir | Out-Null
+$consoleLog = Join-Path $logDir "$recName.log"
+$code = 1
+try {
+    $ErrorActionPreference = 'Continue'
+    & "$root\venv\Scripts\mlagents-learn.exe" @learnArgs 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $consoleLog
+    $code = $LASTEXITCODE
+}
+finally {
+    $ErrorActionPreference = 'Stop'
+    $record.finished = (Get-Date).ToString('s'); $record.exit_code = $code
+    Write-RunRecord $recName $record | Out-Null
+}
+Write-Host "mlagents-learn exited with code $code. Console log: $consoleLog. Commit runs\$recName.json to keep the record."
