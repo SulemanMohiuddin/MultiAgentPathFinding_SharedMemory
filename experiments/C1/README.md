@@ -98,15 +98,47 @@ venv\Scripts\python.exe mapf_tools\analyze_eval.py --logs experiments\C1\eval --
 
 ## Results
 
-*Pending. Nothing has been trained yet.*
+### Training
 
-| Seed | Status | Commit | Success | Collisions / robot-min | Makespan |
-|---|---|---|---|---|---|
-| 1 | not started | | | | |
-| 2 | not started | | | | |
-| 3 | not started | | | | |
-| 4 | not started | | | | |
-| 5 | not started | | | | |
+These numbers come from **training**, not from the evaluation protocol.
+- They are the trainer's running averages over the last 20k steps, on randomly chosen maps, with the
+  policy still sampling its actions.
+- The held-out evaluation (step 3 above) has not been run yet. Its numbers are the ones to report.
+
+| Seed | Status | Commit | Steps | Success | Goals reached | Deadlock | Makespan | Robot hits / robot-min | Wall hits / robot-min | Group reward (max 1.5) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | trained ([files](training/MapfC1_Base_s1)) | `465df99` | 5.0M | 0.95 | 0.97 | 0.00 | 12.5 s | 0.18 | 1.97 | 1.46 |
+| 2 | not started | | | | | | | | | |
+| 3 | not started | | | | | | | | | |
+| 4 | not started | | | | | | | | | |
+| 5 | not started | | | | | | | | | |
+
+The hit rates are averages over the last 10 summaries (200k steps); the other columns are the final
+summary at 5M steps.
+
+**Seed 1 learning curve** (training averages):
+
+| Steps | Success | Group reward | Individual reward | Makespan |
+|---|---|---|---|---|
+| 0.5M | 0.78 | 1.29 | 0.57 | 32.1 s |
+| 1.0M | 0.95 | 1.45 | 0.97 | 13.3 s |
+| 2.0M | 0.97 | 1.47 | 0.97 | 11.6 s |
+| 3.0M | 0.96 | 1.46 | 0.96 | 10.5 s |
+| 4.0M | 0.97 | 1.47 | 1.00 | 9.6 s |
+| 5.0M | 0.95 | 1.46 | 0.99 | 12.5 s |
+
+Seed 1 learned most of the task in the first 1M steps. After that, the robots kept getting faster
+(makespan 13 s → 10–12 s) without losing success.
+
+**Seed 1 was interrupted once.**
+- The PC was powered off at 1.96M steps (02:37, 16 Dec 2026).
+- Training resumed from the 1.5M checkpoint at 10:01 and finished at 5M steps (12:33).
+- In `scalars.csv`:
+  - segment 0 is the first start;
+  - segment 1 is the resume;
+  - segment 0's steps after 1.5M were trained again in segment 1 and should be ignored.
+- Both run records are in [run_records](training/MapfC1_Base_s1/run_records). The first one has
+  no end time, because of the power-off.
 
 ### Reference: scripted path-follower (no learning)
 
