@@ -1,0 +1,23 @@
+﻿{
+    "config":  ".\\config\\MAPFv2_C1_BaseMaps.yaml",
+    "finished":  "2026-12-17T02:25:51",
+    "git_dirty":  false,
+    "robot_model":  "",
+    "machine":  "SMP2K2",
+    "environment":  "build x4",
+    "resumed":  false,
+    "git_commit":  "fde83bf487bcf837ad8bc58298db00bb400c9d35",
+    "command":  "mlagents-learn C:\\Users\\SMP2K2\\FYP(AI Pathfinding)\\config\\MAPFv2_C1_BaseMaps.yaml --run-id=MapfC1_Base_s4 --seed=4 --env=C:\\Users\\SMP2K2\\FYP(AI Pathfinding)\\Builds\\MAPFv2\\MAPFv2.exe --num-envs=4 --no-graphics --env-args -git_commit fde83bf487bcf837ad8bc58298db00bb400c9d35",
+    "started":  "2026-12-16T22:11:05",
+    "versions":  {
+                     "unity":  "2022.3.45f1",
+                     "mlagents_unity_package":  "2.0.1",
+                     "mlagents_python":  "0.30.0",
+                     "torch":  "2.5.1+cpu"
+                 },
+    "config_sha256":  "95b2a06a92b4aa3bc35052987fe64e3b13034b398da0b280e2352e5df2c43e6e",
+    "seed":  4,
+    "exit_code":  0,
+    "run_id":  "MapfC1_Base_s4",
+    "kind":  "train"
+}

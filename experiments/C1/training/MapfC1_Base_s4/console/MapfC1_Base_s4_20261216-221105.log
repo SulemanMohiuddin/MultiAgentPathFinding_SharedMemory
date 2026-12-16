@@ -1,0 +1,352 @@
+﻿C:\Users\SMP2K2\FYP(AI Pathfinding)\venv\lib\site-packages\torch\__init__.py:1144: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\tensor\python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+C:\Users\SMP2K2\FYP(AI Pathfinding)\venv\lib\site-packages\torch\__init__.py:1144: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\tensor\python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+C:\Users\SMP2K2\FYP(AI Pathfinding)\venv\lib\site-packages\torch\__init__.py:1144: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\tensor\python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+C:\Users\SMP2K2\FYP(AI Pathfinding)\venv\lib\site-packages\torch\__init__.py:1144: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\tensor\python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+C:\Users\SMP2K2\FYP(AI Pathfinding)\venv\lib\site-packages\torch\__init__.py:1144: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\tensor\python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+[INFO] Connected to Unity environment with package version 2.0.1 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 2.0.1 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 2.0.1 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 2.0.1 and communication version 1.5.0
+[INFO] Connected new brain: Robot?team=0
+[INFO] Connected new brain: Robot?team=0
+[INFO] Connected new brain: Robot?team=0
+[INFO] Connected new brain: Robot?team=0
+
+            ┐  ╖
+        ╓╖╬│╡  ││╬╖╖
+    ╓╖╬│││││┘  ╬│││││╬╖
+ ╖╬│││││╬╜        ╙╬│││││╖╖                               ╗╗╗
+ ╬╬╬╬╖││╦╖        ╖╬││╗╣╣╣╬      ╟╣╣╬    ╟╣╣╣             ╜╜╜  ╟╣╣
+ ╬╬╬╬╬╬╬╬╖│╬╖╖╓╬╪│╓╣╣╣╣╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╒╣╣╖╗╣╣╣╗   ╣╣╣ ╣╣╣╣╣╣ ╟╣╣╖   ╣╣╣
+ ╬╬╬╬┐  ╙╬╬╬╬│╓╣╣╣╝╜  ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╣╙ ╙╣╣╣  ╣╣╣ ╙╟╣╣╜╙  ╫╣╣  ╟╣╣
+ ╬╬╬╬┐     ╙╬╬╣╣      ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣     ╣╣╣┌╣╣╜
+ ╬╬╬╜       ╬╬╣╣      ╙╝╣╣╬      ╙╣╣╣╗╖╓╗╣╣╣╜ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣╦╓    ╣╣╣╣╣
+ ╙   ╓╦╖    ╬╬╣╣   ╓╗╗╖            ╙╝╣╣╣╣╝╜   ╘╝╝╜   ╝╝╝  ╝╝╝   ╙╣╣╣    ╟╣╣╣
+   ╩╬╬╬╬╬╬╦╦╬╬╣╣╗╣╣╣╣╣╣╣╝                                             ╫╣╣╣╣
+      ╙╬╬╬╬╬╬╬╣╣╣╣╣╣╝╜
+          ╙╬╬╬╣╣╣╜
+             ╙
+        
+ Version information:
+  ml-agents: 0.30.0,
+  ml-agents-envs: 0.30.0,
+  Communicator API: 1.5.0,
+  PyTorch: 2.5.1+cpu
+[INFO] Hyperparameters for behavior name Robot: 
+	trainer_type:	poca
+	hyperparameters:	
+	  batch_size:	1024
+	  buffer_size:	20480
+	  learning_rate:	0.0003
+	  beta:	0.005
+	  epsilon:	0.2
+	  lambd:	0.95
+	  num_epoch:	3
+	  learning_rate_schedule:	linear
+	  beta_schedule:	linear
+	  epsilon_schedule:	linear
+	network_settings:	
+	  normalize:	False
+	  hidden_units:	256
+	  num_layers:	2
+	  vis_encode_type:	simple
+	  memory:	None
+	  goal_conditioning_type:	hyper
+	  deterministic:	False
+	reward_signals:	
+	  extrinsic:	
+	    gamma:	0.99
+	    strength:	1.0
+	    network_settings:	
+	      normalize:	False
+	      hidden_units:	128
+	      num_layers:	2
+	      vis_encode_type:	simple
+	      memory:	None
+	      goal_conditioning_type:	hyper
+	      deterministic:	False
+	init_path:	None
+	keep_checkpoints:	10
+	checkpoint_interval:	500000
+	max_steps:	5000000
+	time_horizon:	128
+	summary_freq:	20000
+	threaded:	False
+	self_play:	None
+	behavioral_cloning:	None
+[INFO] Parameter 'map_type' is in lesson 'map_type' and has value 'Float: value=5'.
+[INFO] Parameter 'legacy_map' is in lesson 'legacy_map' and has value 'Float: value=0'.
+[INFO] Parameter 'num_robots' is in lesson 'num_robots' and has value 'Float: value=2'.
+[INFO] Parameter 'comm_mode' is in lesson 'comm_mode' and has value 'Float: value=0'.
+[INFO] Parameter 'assigner' is in lesson 'assigner' and has value 'Float: value=0'.
+[INFO] Parameter 'task_mode' is in lesson 'task_mode' and has value 'Float: value=0'.
+[INFO] Parameter 'episode_seconds' is in lesson 'episode_seconds' and has value 'Float: value=60'.
+C:\Users\SMP2K2\FYP(AI Pathfinding)\venv\lib\site-packages\mlagents\trainers\torch_entities\utils.py:289: UserWarning: The use of `x.T` on tensors of dimension other than 2 to reverse their shape is deprecated and it will throw an error in a future release. Consider `x.mT` to transpose batches of matrices or `x.permute(*torch.arange(x.ndim - 1, -1, -1))` to reverse the dimensions of a tensor. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\aten\src\ATen\native\TensorShape.cpp:3687.)
+  torch.nn.functional.one_hot(_act.T, action_size[i]).float()
+[INFO] Robot. Step: 20000. Time Elapsed: 21.791 s. No episode was completed since last summary. Training.
+[INFO] Robot. Step: 40000. Time Elapsed: 70.764 s. Mean Reward: -5.538. Mean Group Reward: 0.094. Training.
+[INFO] Robot. Step: 60000. Time Elapsed: 105.056 s. No episode was completed since last summary. Training.
+[INFO] Robot. Step: 80000. Time Elapsed: 141.485 s. Mean Reward: -1.767. Mean Group Reward: 0.078. Training.
+[INFO] Robot. Step: 100000. Time Elapsed: 176.319 s. No episode was completed since last summary. Training.
+[INFO] Robot. Step: 120000. Time Elapsed: 211.348 s. Mean Reward: -1.825. Mean Group Reward: 0.094. Training.
+[INFO] Robot. Step: 140000. Time Elapsed: 246.697 s. No episode was completed since last summary. Training.
+[INFO] Robot. Step: 160000. Time Elapsed: 283.813 s. Mean Reward: -1.125. Mean Group Reward: 0.203. Training.
+[INFO] Robot. Step: 180000. Time Elapsed: 319.563 s. Mean Reward: -0.951. Mean Group Reward: 0.250. Training.
+[INFO] Robot. Step: 200000. Time Elapsed: 356.047 s. Mean Reward: 0.558. Mean Group Reward: 1.300. Training.
+[INFO] Robot. Step: 220000. Time Elapsed: 393.401 s. Mean Reward: -0.802. Mean Group Reward: 0.406. Training.
+[INFO] Robot. Step: 240000. Time Elapsed: 435.617 s. Mean Reward: -0.793. Mean Group Reward: 0.528. Training.
+[INFO] Robot. Step: 260000. Time Elapsed: 478.717 s. Mean Reward: -0.417. Mean Group Reward: 0.643. Training.
+[INFO] Robot. Step: 280000. Time Elapsed: 523.647 s. Mean Reward: -0.234. Mean Group Reward: 0.655. Training.
+[INFO] Robot. Step: 300000. Time Elapsed: 568.173 s. Mean Reward: -0.119. Mean Group Reward: 0.955. Training.
+[INFO] Robot. Step: 320000. Time Elapsed: 613.927 s. Mean Reward: -0.032. Mean Group Reward: 0.920. Training.
+[INFO] Robot. Step: 340000. Time Elapsed: 662.034 s. Mean Reward: -0.178. Mean Group Reward: 0.845. Training.
+[INFO] Robot. Step: 360000. Time Elapsed: 682.957 s. Mean Reward: 0.292. Mean Group Reward: 1.105. Training.
+[INFO] Robot. Step: 380000. Time Elapsed: 729.732 s. Mean Reward: 0.345. Mean Group Reward: 1.303. Training.
+[INFO] Robot. Step: 400000. Time Elapsed: 777.574 s. Mean Reward: 0.448. Mean Group Reward: 1.343. Training.
+[INFO] Robot. Step: 420000. Time Elapsed: 823.248 s. Mean Reward: 0.226. Mean Group Reward: 1.212. Training.
+[INFO] Robot. Step: 440000. Time Elapsed: 871.013 s. Mean Reward: 0.177. Mean Group Reward: 1.170. Training.
+[INFO] Robot. Step: 460000. Time Elapsed: 919.329 s. Mean Reward: 0.434. Mean Group Reward: 1.372. Training.
+[INFO] Robot. Step: 480000. Time Elapsed: 970.035 s. Mean Reward: 0.383. Mean Group Reward: 1.344. Training.
+[INFO] Robot. Step: 500000. Time Elapsed: 1016.648 s. Mean Reward: 0.446. Mean Group Reward: 1.259. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-499918.onnx
+[INFO] Robot. Step: 520000. Time Elapsed: 1066.110 s. Mean Reward: 0.582. Mean Group Reward: 1.398. Training.
+[INFO] Robot. Step: 540000. Time Elapsed: 1114.813 s. Mean Reward: 0.731. Mean Group Reward: 1.441. Training.
+[INFO] Robot. Step: 560000. Time Elapsed: 1165.580 s. Mean Reward: 0.643. Mean Group Reward: 1.320. Training.
+[INFO] Robot. Step: 580000. Time Elapsed: 1216.308 s. Mean Reward: 0.656. Mean Group Reward: 1.364. Training.
+[INFO] Robot. Step: 600000. Time Elapsed: 1264.513 s. Mean Reward: 0.719. Mean Group Reward: 1.400. Training.
+[INFO] Robot. Step: 620000. Time Elapsed: 1312.804 s. Mean Reward: 0.747. Mean Group Reward: 1.389. Training.
+[INFO] Robot. Step: 640000. Time Elapsed: 1361.894 s. Mean Reward: 0.728. Mean Group Reward: 1.356. Training.
+[INFO] Robot. Step: 660000. Time Elapsed: 1411.276 s. Mean Reward: 0.734. Mean Group Reward: 1.369. Training.
+[INFO] Robot. Step: 680000. Time Elapsed: 1461.807 s. Mean Reward: 0.830. Mean Group Reward: 1.452. Training.
+[INFO] Robot. Step: 700000. Time Elapsed: 1510.677 s. Mean Reward: 0.731. Mean Group Reward: 1.418. Training.
+[INFO] Robot. Step: 720000. Time Elapsed: 1561.508 s. Mean Reward: 0.852. Mean Group Reward: 1.427. Training.
+[INFO] Robot. Step: 740000. Time Elapsed: 1610.189 s. Mean Reward: 0.727. Mean Group Reward: 1.348. Training.
+[INFO] Robot. Step: 760000. Time Elapsed: 1660.874 s. Mean Reward: 0.809. Mean Group Reward: 1.431. Training.
+[INFO] Robot. Step: 780000. Time Elapsed: 1711.768 s. Mean Reward: 0.796. Mean Group Reward: 1.412. Training.
+[INFO] Robot. Step: 800000. Time Elapsed: 1761.912 s. Mean Reward: 0.872. Mean Group Reward: 1.436. Training.
+[INFO] Robot. Step: 820000. Time Elapsed: 1814.437 s. Mean Reward: 0.817. Mean Group Reward: 1.404. Training.
+[INFO] Robot. Step: 840000. Time Elapsed: 1867.108 s. Mean Reward: 0.886. Mean Group Reward: 1.364. Training.
+[INFO] Robot. Step: 860000. Time Elapsed: 1917.362 s. Mean Reward: 0.790. Mean Group Reward: 1.352. Training.
+[INFO] Robot. Step: 880000. Time Elapsed: 1968.368 s. Mean Reward: 0.867. Mean Group Reward: 1.421. Training.
+[INFO] Robot. Step: 900000. Time Elapsed: 2018.459 s. Mean Reward: 0.853. Mean Group Reward: 1.401. Training.
+[INFO] Robot. Step: 920000. Time Elapsed: 2068.172 s. Mean Reward: 0.802. Mean Group Reward: 1.441. Training.
+[INFO] Robot. Step: 940000. Time Elapsed: 2135.167 s. Mean Reward: 0.853. Mean Group Reward: 1.429. Training.
+[INFO] Robot. Step: 960000. Time Elapsed: 2208.686 s. Mean Reward: 0.855. Mean Group Reward: 1.439. Training.
+[INFO] Robot. Step: 980000. Time Elapsed: 2285.988 s. Mean Reward: 0.915. Mean Group Reward: 1.436. Training.
+[INFO] Robot. Step: 1000000. Time Elapsed: 2360.159 s. Mean Reward: 0.835. Mean Group Reward: 1.423. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-999970.onnx
+[INFO] Robot. Step: 1020000. Time Elapsed: 2433.061 s. Mean Reward: 0.855. Mean Group Reward: 1.450. Training.
+[INFO] Robot. Step: 1040000. Time Elapsed: 2508.663 s. Mean Reward: 0.885. Mean Group Reward: 1.419. Training.
+[INFO] Robot. Step: 1060000. Time Elapsed: 2581.327 s. Mean Reward: 0.890. Mean Group Reward: 1.462. Training.
+[INFO] Robot. Step: 1080000. Time Elapsed: 2654.991 s. Mean Reward: 0.842. Mean Group Reward: 1.415. Training.
+[INFO] Robot. Step: 1100000. Time Elapsed: 2688.341 s. Mean Reward: 0.906. Mean Group Reward: 1.425. Training.
+[INFO] Robot. Step: 1120000. Time Elapsed: 2744.061 s. Mean Reward: 0.849. Mean Group Reward: 1.438. Training.
+[INFO] Robot. Step: 1140000. Time Elapsed: 2798.768 s. Mean Reward: 0.902. Mean Group Reward: 1.439. Training.
+[INFO] Robot. Step: 1160000. Time Elapsed: 2859.059 s. Mean Reward: 0.950. Mean Group Reward: 1.491. Training.
+[INFO] Robot. Step: 1180000. Time Elapsed: 2920.349 s. Mean Reward: 0.809. Mean Group Reward: 1.413. Training.
+[INFO] Robot. Step: 1200000. Time Elapsed: 2980.353 s. Mean Reward: 0.797. Mean Group Reward: 1.405. Training.
+[INFO] Robot. Step: 1220000. Time Elapsed: 3042.126 s. Mean Reward: 0.909. Mean Group Reward: 1.433. Training.
+[INFO] Robot. Step: 1240000. Time Elapsed: 3107.929 s. Mean Reward: 0.973. Mean Group Reward: 1.468. Training.
+[INFO] Robot. Step: 1260000. Time Elapsed: 3164.431 s. Mean Reward: 0.978. Mean Group Reward: 1.476. Training.
+[INFO] Robot. Step: 1280000. Time Elapsed: 3221.225 s. Mean Reward: 0.964. Mean Group Reward: 1.472. Training.
+[INFO] Robot. Step: 1300000. Time Elapsed: 3281.625 s. Mean Reward: 0.919. Mean Group Reward: 1.456. Training.
+[INFO] Robot. Step: 1320000. Time Elapsed: 3344.159 s. Mean Reward: 0.914. Mean Group Reward: 1.439. Training.
+[INFO] Robot. Step: 1340000. Time Elapsed: 3407.007 s. Mean Reward: 0.951. Mean Group Reward: 1.449. Training.
+[INFO] Robot. Step: 1360000. Time Elapsed: 3469.185 s. Mean Reward: 0.815. Mean Group Reward: 1.420. Training.
+[INFO] Robot. Step: 1380000. Time Elapsed: 3532.214 s. Mean Reward: 0.853. Mean Group Reward: 1.460. Training.
+[INFO] Robot. Step: 1400000. Time Elapsed: 3590.535 s. Mean Reward: 0.912. Mean Group Reward: 1.466. Training.
+[INFO] Robot. Step: 1420000. Time Elapsed: 3648.036 s. Mean Reward: 0.860. Mean Group Reward: 1.448. Training.
+[INFO] Robot. Step: 1440000. Time Elapsed: 3715.831 s. Mean Reward: 0.873. Mean Group Reward: 1.421. Training.
+[INFO] Robot. Step: 1460000. Time Elapsed: 3810.448 s. Mean Reward: 0.941. Mean Group Reward: 1.465. Training.
+[INFO] Robot. Step: 1480000. Time Elapsed: 3905.411 s. Mean Reward: 0.957. Mean Group Reward: 1.437. Training.
+[INFO] Robot. Step: 1500000. Time Elapsed: 4001.298 s. Mean Reward: 0.898. Mean Group Reward: 1.449. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-1499972.onnx
+[INFO] Robot. Step: 1520000. Time Elapsed: 4099.189 s. Mean Reward: 0.915. Mean Group Reward: 1.417. Training.
+[INFO] Robot. Step: 1540000. Time Elapsed: 4185.948 s. Mean Reward: 0.998. Mean Group Reward: 1.476. Training.
+[INFO] Robot. Step: 1560000. Time Elapsed: 4271.845 s. Mean Reward: 0.882. Mean Group Reward: 1.450. Training.
+[INFO] Robot. Step: 1580000. Time Elapsed: 4360.478 s. Mean Reward: 0.943. Mean Group Reward: 1.438. Training.
+[INFO] Robot. Step: 1600000. Time Elapsed: 4449.675 s. Mean Reward: 0.941. Mean Group Reward: 1.436. Training.
+[INFO] Robot. Step: 1620000. Time Elapsed: 4540.366 s. Mean Reward: 0.861. Mean Group Reward: 1.401. Training.
+[INFO] Robot. Step: 1640000. Time Elapsed: 4630.664 s. Mean Reward: 0.966. Mean Group Reward: 1.472. Training.
+[INFO] Robot. Step: 1660000. Time Elapsed: 4727.874 s. Mean Reward: 0.919. Mean Group Reward: 1.435. Training.
+[INFO] Robot. Step: 1680000. Time Elapsed: 4816.759 s. Mean Reward: 0.904. Mean Group Reward: 1.439. Training.
+[INFO] Robot. Step: 1700000. Time Elapsed: 4906.045 s. Mean Reward: 0.940. Mean Group Reward: 1.434. Training.
+[INFO] Robot. Step: 1720000. Time Elapsed: 4999.378 s. Mean Reward: 0.920. Mean Group Reward: 1.442. Training.
+[INFO] Robot. Step: 1740000. Time Elapsed: 5098.568 s. Mean Reward: 0.918. Mean Group Reward: 1.424. Training.
+[INFO] Robot. Step: 1760000. Time Elapsed: 5202.912 s. Mean Reward: 0.989. Mean Group Reward: 1.460. Training.
+[INFO] Robot. Step: 1780000. Time Elapsed: 5296.416 s. Mean Reward: 0.951. Mean Group Reward: 1.451. Training.
+[INFO] Robot. Step: 1800000. Time Elapsed: 5375.971 s. Mean Reward: 0.931. Mean Group Reward: 1.455. Training.
+[INFO] Robot. Step: 1820000. Time Elapsed: 5452.265 s. Mean Reward: 0.891. Mean Group Reward: 1.385. Training.
+[INFO] Robot. Step: 1840000. Time Elapsed: 5489.579 s. Mean Reward: 0.979. Mean Group Reward: 1.474. Training.
+[INFO] Robot. Step: 1860000. Time Elapsed: 5562.171 s. Mean Reward: 0.914. Mean Group Reward: 1.422. Training.
+[INFO] Robot. Step: 1880000. Time Elapsed: 5638.395 s. Mean Reward: 0.991. Mean Group Reward: 1.491. Training.
+[INFO] Robot. Step: 1900000. Time Elapsed: 5714.875 s. Mean Reward: 0.924. Mean Group Reward: 1.439. Training.
+[INFO] Robot. Step: 1920000. Time Elapsed: 5790.267 s. Mean Reward: 0.936. Mean Group Reward: 1.442. Training.
+[INFO] Robot. Step: 1940000. Time Elapsed: 5869.777 s. Mean Reward: 0.978. Mean Group Reward: 1.458. Training.
+[INFO] Robot. Step: 1960000. Time Elapsed: 5951.295 s. Mean Reward: 0.861. Mean Group Reward: 1.422. Training.
+[INFO] Robot. Step: 1980000. Time Elapsed: 6031.963 s. Mean Reward: 0.925. Mean Group Reward: 1.434. Training.
+[INFO] Robot. Step: 2000000. Time Elapsed: 6110.373 s. Mean Reward: 0.912. Mean Group Reward: 1.428. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-1999919.onnx
+[INFO] Robot. Step: 2020000. Time Elapsed: 6192.197 s. Mean Reward: 0.984. Mean Group Reward: 1.446. Training.
+[INFO] Robot. Step: 2040000. Time Elapsed: 6271.410 s. Mean Reward: 0.921. Mean Group Reward: 1.432. Training.
+[INFO] Robot. Step: 2060000. Time Elapsed: 6350.405 s. Mean Reward: 0.930. Mean Group Reward: 1.411. Training.
+[INFO] Robot. Step: 2080000. Time Elapsed: 6431.998 s. Mean Reward: 0.955. Mean Group Reward: 1.438. Training.
+[INFO] Robot. Step: 2100000. Time Elapsed: 6510.581 s. Mean Reward: 0.959. Mean Group Reward: 1.449. Training.
+[INFO] Robot. Step: 2120000. Time Elapsed: 6590.141 s. Mean Reward: 0.943. Mean Group Reward: 1.404. Training.
+[INFO] Robot. Step: 2140000. Time Elapsed: 6669.251 s. Mean Reward: 0.830. Mean Group Reward: 1.365. Training.
+[INFO] Robot. Step: 2160000. Time Elapsed: 6747.358 s. Mean Reward: 0.940. Mean Group Reward: 1.416. Training.
+[INFO] Robot. Step: 2180000. Time Elapsed: 6827.048 s. Mean Reward: 0.957. Mean Group Reward: 1.416. Training.
+[INFO] Robot. Step: 2200000. Time Elapsed: 6904.970 s. Mean Reward: 0.950. Mean Group Reward: 1.427. Training.
+[INFO] Robot. Step: 2220000. Time Elapsed: 6983.060 s. Mean Reward: 0.959. Mean Group Reward: 1.476. Training.
+[INFO] Robot. Step: 2240000. Time Elapsed: 7061.350 s. Mean Reward: 0.907. Mean Group Reward: 1.416. Training.
+[INFO] Robot. Step: 2260000. Time Elapsed: 7139.400 s. Mean Reward: 0.964. Mean Group Reward: 1.444. Training.
+[INFO] Robot. Step: 2280000. Time Elapsed: 7215.513 s. Mean Reward: 0.985. Mean Group Reward: 1.476. Training.
+[INFO] Robot. Step: 2300000. Time Elapsed: 7291.033 s. Mean Reward: 1.004. Mean Group Reward: 1.477. Training.
+[INFO] Robot. Step: 2320000. Time Elapsed: 7368.560 s. Mean Reward: 0.948. Mean Group Reward: 1.444. Training.
+[INFO] Robot. Step: 2340000. Time Elapsed: 7446.396 s. Mean Reward: 0.948. Mean Group Reward: 1.428. Training.
+[INFO] Robot. Step: 2360000. Time Elapsed: 7523.882 s. Mean Reward: 0.874. Mean Group Reward: 1.424. Training.
+[INFO] Robot. Step: 2380000. Time Elapsed: 7605.287 s. Mean Reward: 0.929. Mean Group Reward: 1.403. Training.
+[INFO] Robot. Step: 2400000. Time Elapsed: 7684.729 s. Mean Reward: 0.916. Mean Group Reward: 1.455. Training.
+[INFO] Robot. Step: 2420000. Time Elapsed: 7767.433 s. Mean Reward: 0.884. Mean Group Reward: 1.407. Training.
+[INFO] Robot. Step: 2440000. Time Elapsed: 7846.099 s. Mean Reward: 0.958. Mean Group Reward: 1.443. Training.
+[INFO] Robot. Step: 2460000. Time Elapsed: 7927.381 s. Mean Reward: 0.928. Mean Group Reward: 1.444. Training.
+[INFO] Robot. Step: 2480000. Time Elapsed: 8017.921 s. Mean Reward: 0.971. Mean Group Reward: 1.446. Training.
+[INFO] Robot. Step: 2500000. Time Elapsed: 8098.105 s. Mean Reward: 0.946. Mean Group Reward: 1.451. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-2499891.onnx
+[INFO] Robot. Step: 2520000. Time Elapsed: 8177.076 s. Mean Reward: 0.982. Mean Group Reward: 1.467. Training.
+[INFO] Robot. Step: 2540000. Time Elapsed: 8255.831 s. Mean Reward: 0.895. Mean Group Reward: 1.421. Training.
+[INFO] Robot. Step: 2560000. Time Elapsed: 8294.631 s. Mean Reward: 0.954. Mean Group Reward: 1.423. Training.
+[INFO] Robot. Step: 2580000. Time Elapsed: 8365.849 s. Mean Reward: 0.968. Mean Group Reward: 1.453. Training.
+[INFO] Robot. Step: 2600000. Time Elapsed: 8431.612 s. Mean Reward: 0.989. Mean Group Reward: 1.452. Training.
+[INFO] Robot. Step: 2620000. Time Elapsed: 8494.191 s. Mean Reward: 0.983. Mean Group Reward: 1.456. Training.
+[INFO] Robot. Step: 2640000. Time Elapsed: 8556.955 s. Mean Reward: 0.943. Mean Group Reward: 1.432. Training.
+[INFO] Robot. Step: 2660000. Time Elapsed: 8618.461 s. Mean Reward: 0.902. Mean Group Reward: 1.405. Training.
+[INFO] Robot. Step: 2680000. Time Elapsed: 8682.748 s. Mean Reward: 0.936. Mean Group Reward: 1.410. Training.
+[INFO] Robot. Step: 2700000. Time Elapsed: 8747.632 s. Mean Reward: 0.966. Mean Group Reward: 1.421. Training.
+[INFO] Robot. Step: 2720000. Time Elapsed: 8811.271 s. Mean Reward: 0.941. Mean Group Reward: 1.431. Training.
+[INFO] Robot. Step: 2740000. Time Elapsed: 8876.827 s. Mean Reward: 0.910. Mean Group Reward: 1.421. Training.
+[INFO] Robot. Step: 2760000. Time Elapsed: 8940.397 s. Mean Reward: 0.996. Mean Group Reward: 1.448. Training.
+[INFO] Robot. Step: 2780000. Time Elapsed: 9005.724 s. Mean Reward: 0.980. Mean Group Reward: 1.454. Training.
+[INFO] Robot. Step: 2800000. Time Elapsed: 9070.722 s. Mean Reward: 0.942. Mean Group Reward: 1.441. Training.
+[INFO] Robot. Step: 2820000. Time Elapsed: 9135.028 s. Mean Reward: 0.971. Mean Group Reward: 1.423. Training.
+[INFO] Robot. Step: 2840000. Time Elapsed: 9199.716 s. Mean Reward: 0.967. Mean Group Reward: 1.441. Training.
+[INFO] Robot. Step: 2860000. Time Elapsed: 9265.703 s. Mean Reward: 0.965. Mean Group Reward: 1.451. Training.
+[INFO] Robot. Step: 2880000. Time Elapsed: 9327.108 s. Mean Reward: 0.914. Mean Group Reward: 1.420. Training.
+[INFO] Robot. Step: 2900000. Time Elapsed: 9391.326 s. Mean Reward: 0.962. Mean Group Reward: 1.453. Training.
+[INFO] Robot. Step: 2920000. Time Elapsed: 9456.967 s. Mean Reward: 0.906. Mean Group Reward: 1.459. Training.
+[INFO] Robot. Step: 2940000. Time Elapsed: 9520.997 s. Mean Reward: 0.943. Mean Group Reward: 1.413. Training.
+[INFO] Robot. Step: 2960000. Time Elapsed: 9584.249 s. Mean Reward: 0.964. Mean Group Reward: 1.444. Training.
+[INFO] Robot. Step: 2980000. Time Elapsed: 9649.121 s. Mean Reward: 0.999. Mean Group Reward: 1.468. Training.
+[INFO] Robot. Step: 3000000. Time Elapsed: 9713.413 s. Mean Reward: 0.980. Mean Group Reward: 1.446. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-2999946.onnx
+[INFO] Robot. Step: 3020000. Time Elapsed: 9776.611 s. Mean Reward: 0.971. Mean Group Reward: 1.446. Training.
+[INFO] Robot. Step: 3040000. Time Elapsed: 9843.551 s. Mean Reward: 0.941. Mean Group Reward: 1.421. Training.
+[INFO] Robot. Step: 3060000. Time Elapsed: 9906.844 s. Mean Reward: 0.967. Mean Group Reward: 1.429. Training.
+[INFO] Robot. Step: 3080000. Time Elapsed: 9969.496 s. Mean Reward: 0.972. Mean Group Reward: 1.440. Training.
+[INFO] Robot. Step: 3100000. Time Elapsed: 10034.986 s. Mean Reward: 1.003. Mean Group Reward: 1.461. Training.
+[INFO] Robot. Step: 3120000. Time Elapsed: 10099.571 s. Mean Reward: 0.972. Mean Group Reward: 1.457. Training.
+[INFO] Robot. Step: 3140000. Time Elapsed: 10162.934 s. Mean Reward: 0.926. Mean Group Reward: 1.447. Training.
+[INFO] Robot. Step: 3160000. Time Elapsed: 10226.783 s. Mean Reward: 0.961. Mean Group Reward: 1.440. Training.
+[INFO] Robot. Step: 3180000. Time Elapsed: 10291.736 s. Mean Reward: 0.997. Mean Group Reward: 1.469. Training.
+[INFO] Robot. Step: 3200000. Time Elapsed: 10356.418 s. Mean Reward: 0.947. Mean Group Reward: 1.446. Training.
+[INFO] Robot. Step: 3220000. Time Elapsed: 10421.391 s. Mean Reward: 0.896. Mean Group Reward: 1.416. Training.
+[INFO] Robot. Step: 3240000. Time Elapsed: 10487.312 s. Mean Reward: 1.003. Mean Group Reward: 1.457. Training.
+[INFO] Robot. Step: 3260000. Time Elapsed: 10548.821 s. Mean Reward: 0.962. Mean Group Reward: 1.452. Training.
+[INFO] Robot. Step: 3280000. Time Elapsed: 10613.073 s. Mean Reward: 1.002. Mean Group Reward: 1.466. Training.
+[INFO] Robot. Step: 3300000. Time Elapsed: 10646.615 s. Mean Reward: 0.965. Mean Group Reward: 1.438. Training.
+[INFO] Robot. Step: 3320000. Time Elapsed: 10711.349 s. Mean Reward: 0.916. Mean Group Reward: 1.385. Training.
+[INFO] Robot. Step: 3340000. Time Elapsed: 10776.832 s. Mean Reward: 0.996. Mean Group Reward: 1.453. Training.
+[INFO] Robot. Step: 3360000. Time Elapsed: 10841.272 s. Mean Reward: 0.977. Mean Group Reward: 1.443. Training.
+[INFO] Robot. Step: 3380000. Time Elapsed: 10908.047 s. Mean Reward: 0.999. Mean Group Reward: 1.457. Training.
+[INFO] Robot. Step: 3400000. Time Elapsed: 10973.197 s. Mean Reward: 0.984. Mean Group Reward: 1.430. Training.
+[INFO] Robot. Step: 3420000. Time Elapsed: 11041.240 s. Mean Reward: 0.953. Mean Group Reward: 1.443. Training.
+[INFO] Robot. Step: 3440000. Time Elapsed: 11109.410 s. Mean Reward: 0.934. Mean Group Reward: 1.415. Training.
+[INFO] Robot. Step: 3460000. Time Elapsed: 11174.832 s. Mean Reward: 0.945. Mean Group Reward: 1.426. Training.
+[INFO] Robot. Step: 3480000. Time Elapsed: 11241.514 s. Mean Reward: 0.951. Mean Group Reward: 1.416. Training.
+[INFO] Robot. Step: 3500000. Time Elapsed: 11308.724 s. Mean Reward: 1.005. Mean Group Reward: 1.450. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-3499885.onnx
+[INFO] Robot. Step: 3520000. Time Elapsed: 11372.139 s. Mean Reward: 0.956. Mean Group Reward: 1.436. Training.
+[INFO] Robot. Step: 3540000. Time Elapsed: 11423.483 s. Mean Reward: 0.955. Mean Group Reward: 1.449. Training.
+[INFO] Robot. Step: 3560000. Time Elapsed: 11477.137 s. Mean Reward: 0.987. Mean Group Reward: 1.454. Training.
+[INFO] Robot. Step: 3580000. Time Elapsed: 11529.151 s. Mean Reward: 0.993. Mean Group Reward: 1.456. Training.
+[INFO] Robot. Step: 3600000. Time Elapsed: 11582.517 s. Mean Reward: 1.016. Mean Group Reward: 1.468. Training.
+[INFO] Robot. Step: 3620000. Time Elapsed: 11637.545 s. Mean Reward: 0.937. Mean Group Reward: 1.419. Training.
+[INFO] Robot. Step: 3640000. Time Elapsed: 11689.049 s. Mean Reward: 0.935. Mean Group Reward: 1.407. Training.
+[INFO] Robot. Step: 3660000. Time Elapsed: 11741.699 s. Mean Reward: 0.984. Mean Group Reward: 1.459. Training.
+[INFO] Robot. Step: 3680000. Time Elapsed: 11793.350 s. Mean Reward: 0.945. Mean Group Reward: 1.442. Training.
+[INFO] Robot. Step: 3700000. Time Elapsed: 11848.227 s. Mean Reward: 0.992. Mean Group Reward: 1.447. Training.
+[INFO] Robot. Step: 3720000. Time Elapsed: 11901.586 s. Mean Reward: 0.903. Mean Group Reward: 1.405. Training.
+[INFO] Robot. Step: 3740000. Time Elapsed: 11955.554 s. Mean Reward: 1.020. Mean Group Reward: 1.463. Training.
+[INFO] Robot. Step: 3760000. Time Elapsed: 12007.799 s. Mean Reward: 0.890. Mean Group Reward: 1.467. Training.
+[INFO] Robot. Step: 3780000. Time Elapsed: 12061.855 s. Mean Reward: 1.005. Mean Group Reward: 1.460. Training.
+[INFO] Robot. Step: 3800000. Time Elapsed: 12114.810 s. Mean Reward: 0.978. Mean Group Reward: 1.424. Training.
+[INFO] Robot. Step: 3820000. Time Elapsed: 12168.295 s. Mean Reward: 0.987. Mean Group Reward: 1.443. Training.
+[INFO] Robot. Step: 3840000. Time Elapsed: 12220.745 s. Mean Reward: 0.949. Mean Group Reward: 1.446. Training.
+[INFO] Robot. Step: 3860000. Time Elapsed: 12274.127 s. Mean Reward: 0.895. Mean Group Reward: 1.379. Training.
+[INFO] Robot. Step: 3880000. Time Elapsed: 12326.507 s. Mean Reward: 1.002. Mean Group Reward: 1.469. Training.
+[INFO] Robot. Step: 3900000. Time Elapsed: 12380.210 s. Mean Reward: 0.979. Mean Group Reward: 1.478. Training.
+[INFO] Robot. Step: 3920000. Time Elapsed: 12432.989 s. Mean Reward: 0.973. Mean Group Reward: 1.453. Training.
+[INFO] Robot. Step: 3940000. Time Elapsed: 12485.999 s. Mean Reward: 0.969. Mean Group Reward: 1.450. Training.
+[INFO] Robot. Step: 3960000. Time Elapsed: 12537.362 s. Mean Reward: 0.929. Mean Group Reward: 1.448. Training.
+[INFO] Robot. Step: 3980000. Time Elapsed: 12589.588 s. Mean Reward: 0.982. Mean Group Reward: 1.430. Training.
+[INFO] Robot. Step: 4000000. Time Elapsed: 12643.317 s. Mean Reward: 0.993. Mean Group Reward: 1.440. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-3999899.onnx
+[INFO] Robot. Step: 4020000. Time Elapsed: 12696.099 s. Mean Reward: 0.901. Mean Group Reward: 1.399. Training.
+[INFO] Robot. Step: 4040000. Time Elapsed: 12748.509 s. Mean Reward: 0.994. Mean Group Reward: 1.442. Training.
+[INFO] Robot. Step: 4060000. Time Elapsed: 12774.137 s. Mean Reward: 1.005. Mean Group Reward: 1.472. Training.
+[INFO] Robot. Step: 4080000. Time Elapsed: 12825.639 s. Mean Reward: 1.003. Mean Group Reward: 1.479. Training.
+[INFO] Robot. Step: 4100000. Time Elapsed: 12877.481 s. Mean Reward: 0.990. Mean Group Reward: 1.472. Training.
+[INFO] Robot. Step: 4120000. Time Elapsed: 12928.673 s. Mean Reward: 0.991. Mean Group Reward: 1.460. Training.
+[INFO] Robot. Step: 4140000. Time Elapsed: 12981.127 s. Mean Reward: 0.987. Mean Group Reward: 1.457. Training.
+[INFO] Robot. Step: 4160000. Time Elapsed: 13034.332 s. Mean Reward: 1.011. Mean Group Reward: 1.477. Training.
+[INFO] Robot. Step: 4180000. Time Elapsed: 13086.017 s. Mean Reward: 0.978. Mean Group Reward: 1.445. Training.
+[INFO] Robot. Step: 4200000. Time Elapsed: 13138.656 s. Mean Reward: 0.946. Mean Group Reward: 1.459. Training.
+[INFO] Robot. Step: 4220000. Time Elapsed: 13189.547 s. Mean Reward: 0.903. Mean Group Reward: 1.414. Training.
+[INFO] Robot. Step: 4240000. Time Elapsed: 13242.447 s. Mean Reward: 0.960. Mean Group Reward: 1.442. Training.
+[INFO] Robot. Step: 4260000. Time Elapsed: 13295.775 s. Mean Reward: 0.980. Mean Group Reward: 1.431. Training.
+[INFO] Robot. Step: 4280000. Time Elapsed: 13346.605 s. Mean Reward: 0.920. Mean Group Reward: 1.417. Training.
+[INFO] Robot. Step: 4300000. Time Elapsed: 13398.501 s. Mean Reward: 0.949. Mean Group Reward: 1.449. Training.
+[INFO] Robot. Step: 4320000. Time Elapsed: 13451.795 s. Mean Reward: 0.909. Mean Group Reward: 1.431. Training.
+[INFO] Robot. Step: 4340000. Time Elapsed: 13505.461 s. Mean Reward: 0.937. Mean Group Reward: 1.435. Training.
+[INFO] Robot. Step: 4360000. Time Elapsed: 13557.358 s. Mean Reward: 0.976. Mean Group Reward: 1.455. Training.
+[INFO] Robot. Step: 4380000. Time Elapsed: 13609.308 s. Mean Reward: 0.993. Mean Group Reward: 1.464. Training.
+[INFO] Robot. Step: 4400000. Time Elapsed: 13661.100 s. Mean Reward: 0.962. Mean Group Reward: 1.456. Training.
+[INFO] Robot. Step: 4420000. Time Elapsed: 13713.388 s. Mean Reward: 1.005. Mean Group Reward: 1.457. Training.
+[INFO] Robot. Step: 4440000. Time Elapsed: 13766.530 s. Mean Reward: 0.938. Mean Group Reward: 1.435. Training.
+[INFO] Robot. Step: 4460000. Time Elapsed: 13820.647 s. Mean Reward: 0.974. Mean Group Reward: 1.431. Training.
+[INFO] Robot. Step: 4480000. Time Elapsed: 13871.550 s. Mean Reward: 0.912. Mean Group Reward: 1.412. Training.
+[INFO] Robot. Step: 4500000. Time Elapsed: 13923.565 s. Mean Reward: 0.949. Mean Group Reward: 1.426. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-4499955.onnx
+[INFO] Robot. Step: 4520000. Time Elapsed: 13983.760 s. Mean Reward: 0.910. Mean Group Reward: 1.403. Training.
+[INFO] Robot. Step: 4540000. Time Elapsed: 14039.284 s. Mean Reward: 0.982. Mean Group Reward: 1.454. Training.
+[INFO] Robot. Step: 4560000. Time Elapsed: 14096.145 s. Mean Reward: 0.933. Mean Group Reward: 1.428. Training.
+[INFO] Robot. Step: 4580000. Time Elapsed: 14153.799 s. Mean Reward: 0.936. Mean Group Reward: 1.430. Training.
+[INFO] Robot. Step: 4600000. Time Elapsed: 14208.791 s. Mean Reward: 0.993. Mean Group Reward: 1.459. Training.
+[INFO] Robot. Step: 4620000. Time Elapsed: 14263.768 s. Mean Reward: 0.959. Mean Group Reward: 1.438. Training.
+[INFO] Robot. Step: 4640000. Time Elapsed: 14318.771 s. Mean Reward: 0.953. Mean Group Reward: 1.433. Training.
+[INFO] Robot. Step: 4660000. Time Elapsed: 14374.498 s. Mean Reward: 0.937. Mean Group Reward: 1.432. Training.
+[INFO] Robot. Step: 4680000. Time Elapsed: 14429.906 s. Mean Reward: 0.897. Mean Group Reward: 1.431. Training.
+[INFO] Robot. Step: 4700000. Time Elapsed: 14484.625 s. Mean Reward: 0.949. Mean Group Reward: 1.433. Training.
+[INFO] Robot. Step: 4720000. Time Elapsed: 14539.697 s. Mean Reward: 0.952. Mean Group Reward: 1.457. Training.
+[INFO] Robot. Step: 4740000. Time Elapsed: 14594.353 s. Mean Reward: 0.916. Mean Group Reward: 1.434. Training.
+[INFO] Robot. Step: 4760000. Time Elapsed: 14648.860 s. Mean Reward: 0.969. Mean Group Reward: 1.456. Training.
+[INFO] Robot. Step: 4780000. Time Elapsed: 14703.501 s. Mean Reward: 0.953. Mean Group Reward: 1.440. Training.
+[INFO] Robot. Step: 4800000. Time Elapsed: 14731.527 s. Mean Reward: 0.989. Mean Group Reward: 1.462. Training.
+[INFO] Robot. Step: 4820000. Time Elapsed: 14787.903 s. Mean Reward: 0.948. Mean Group Reward: 1.435. Training.
+[INFO] Robot. Step: 4840000. Time Elapsed: 14841.105 s. Mean Reward: 0.946. Mean Group Reward: 1.440. Training.
+[INFO] Robot. Step: 4860000. Time Elapsed: 14896.286 s. Mean Reward: 1.006. Mean Group Reward: 1.478. Training.
+[INFO] Robot. Step: 4880000. Time Elapsed: 14948.508 s. Mean Reward: 1.002. Mean Group Reward: 1.467. Training.
+[INFO] Robot. Step: 4900000. Time Elapsed: 15003.788 s. Mean Reward: 0.966. Mean Group Reward: 1.475. Training.
+[INFO] Robot. Step: 4920000. Time Elapsed: 15058.877 s. Mean Reward: 0.976. Mean Group Reward: 1.434. Training.
+[INFO] Robot. Step: 4940000. Time Elapsed: 15112.749 s. Mean Reward: 0.930. Mean Group Reward: 1.397. Training.
+[INFO] Robot. Step: 4960000. Time Elapsed: 15168.494 s. Mean Reward: 0.976. Mean Group Reward: 1.443. Training.
+[INFO] Robot. Step: 4980000. Time Elapsed: 15224.102 s. Mean Reward: 0.993. Mean Group Reward: 1.463. Training.
+[INFO] Robot. Step: 5000000. Time Elapsed: 15279.704 s. Mean Reward: 0.958. Mean Group Reward: 1.407. Training.
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-4999988.onnx
+[INFO] Exported results\MapfC1_Base_s4\Robot\Robot-5000014.onnx
+[INFO] Copied results\MapfC1_Base_s4\Robot\Robot-5000014.onnx to results\MapfC1_Base_s4\Robot.onnx.

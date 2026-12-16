@@ -110,7 +110,7 @@ These numbers come from **training**, not from the evaluation protocol.
 | 1 | trained ([files](training/MapfC1_Base_s1)) | `465df99` | 5.0M | 0.95 | 0.97 | 0.00 | 12.5 s | 0.18 | 1.97 | 1.46 |
 | 2 | trained ([files](training/MapfC1_Base_s2)) | `8705381` | 5.0M | 0.95 | 0.97 | 0.02 | 11.1 s | 0.14 | 1.78 | 1.45 |
 | 3 | trained ([files](training/MapfC1_Base_s3)) | `0bc6cc4` | 5.0M | 0.95 | 0.98 | 0.00 | 11.3 s | 0.15 | 1.60 | 1.45 |
-| 4 | not started | | | | | | | | | |
+| 4 | trained ([files](training/MapfC1_Base_s4)) | `fde83bf` | 5.0M | 0.91 | 0.95 | 0.00 | 13.8 s | 0.26 | 1.86 | 1.41 |
 | 5 | not started | | | | | | | | | |
 
 The hit rates are averages over the last 10 summaries (200k steps); the other columns are the final
@@ -149,7 +149,22 @@ summary at 5M steps.
 | 4.0M | 0.96 | 1.46 | 1.00 | 11.0 s |
 | 5.0M | 0.95 | 1.45 | 0.94 | 11.3 s |
 
-All three seeds learned most of the task in the first 1M steps. After that, the robots kept getting faster
+**Seed 4 learning curve** (training averages, no interruptions):
+
+| Steps | Success | Group reward | Individual reward | Makespan |
+|---|---|---|---|---|
+| 0.5M | 0.77 | 1.26 | 0.45 | 32.8 s |
+| 1.0M | 0.92 | 1.42 | 0.84 | 14.7 s |
+| 2.0M | 0.93 | 1.43 | 0.91 | 12.5 s |
+| 3.0M | 0.95 | 1.45 | 0.98 | 11.3 s |
+| 4.0M | 0.94 | 1.44 | 0.99 | 11.4 s |
+| 5.0M | 0.91 | 1.41 | 0.96 | 13.8 s |
+
+Seed 4's last summary (0.91 success) is lower than its usual level: averaged over its last 10 summaries
+it is 0.94 success, 11.5 s makespan and 1.44 group reward, in line with the other seeds. A single
+20k-step summary covers only a few hundred episodes, so it moves by a few points between summaries.
+
+All four seeds learned most of the task in the first 1M steps. After that, the robots kept getting faster
 (makespan 13 s → 10–12 s) without losing success.
 
 **Seed 1 was interrupted once.**
