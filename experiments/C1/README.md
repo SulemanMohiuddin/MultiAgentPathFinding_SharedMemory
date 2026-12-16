@@ -108,7 +108,7 @@ These numbers come from **training**, not from the evaluation protocol.
 | Seed | Status | Commit | Steps | Success | Goals reached | Deadlock | Makespan | Robot hits / robot-min | Wall hits / robot-min | Group reward (max 1.5) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | trained ([files](training/MapfC1_Base_s1)) | `465df99` | 5.0M | 0.95 | 0.97 | 0.00 | 12.5 s | 0.18 | 1.97 | 1.46 |
-| 2 | not started | | | | | | | | | |
+| 2 | trained ([files](training/MapfC1_Base_s2)) | `8705381` | 5.0M | 0.95 | 0.97 | 0.02 | 11.1 s | 0.14 | 1.78 | 1.45 |
 | 3 | not started | | | | | | | | | |
 | 4 | not started | | | | | | | | | |
 | 5 | not started | | | | | | | | | |
@@ -127,7 +127,18 @@ summary at 5M steps.
 | 4.0M | 0.97 | 1.47 | 1.00 | 9.6 s |
 | 5.0M | 0.95 | 1.46 | 0.99 | 12.5 s |
 
-Seed 1 learned most of the task in the first 1M steps. After that, the robots kept getting faster
+**Seed 2 learning curve** (training averages, no interruptions):
+
+| Steps | Success | Group reward | Individual reward | Makespan |
+|---|---|---|---|---|
+| 0.5M | 0.89 | 1.38 | 0.72 | 23.8 s |
+| 1.0M | 0.95 | 1.45 | 0.81 | 13.1 s |
+| 2.0M | 0.94 | 1.44 | 0.93 | 12.5 s |
+| 3.0M | 0.94 | 1.44 | 0.94 | 12.0 s |
+| 4.0M | 0.98 | 1.48 | 1.02 | 9.6 s |
+| 5.0M | 0.95 | 1.45 | 0.98 | 11.1 s |
+
+Both seeds learned most of the task in the first 1M steps. After that, the robots kept getting faster
 (makespan 13 s → 10–12 s) without losing success.
 
 **Seed 1 was interrupted once.**
