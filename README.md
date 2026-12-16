@@ -11,7 +11,7 @@ This is a multi-robot path-finding simulation in Unity, trained with ML-Agents.
 
 | Condition | Communication | Status | Folder |
 |---|---|---|---|
-| **C1** | none | seeds 1–2 of 5 trained (95% success in training); evaluation pending | [experiments/C1](experiments/C1/README.md) |
+| **C1** | none | seeds 1–3 of 5 trained (95% success in training); evaluation pending | [experiments/C1](experiments/C1/README.md) |
 | C2 | positions + velocities | planned | – |
 | C3 | positions + velocities + planned waypoints | planned | – |
 | C4 | as C3, congestion-aware assignment | planned | – |
