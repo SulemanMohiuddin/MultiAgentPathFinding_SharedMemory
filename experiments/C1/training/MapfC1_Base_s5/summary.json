@@ -1,0 +1,34 @@
+{
+  "Robot": {
+    "Environment/Episode Length": {
+      "step": 5000000,
+      "value": 84.3828125,
+      "segment": 0
+    },
+    "MAPF/Success": {
+      "step": 5000000,
+      "value": 0.90625,
+      "segment": 0
+    },
+    "MAPF/Makespan (s)": {
+      "step": 5000000,
+      "value": 12.492642402648926,
+      "segment": 0
+    },
+    "MAPF/Deadlock": {
+      "step": 5000000,
+      "value": 0.015625,
+      "segment": 0
+    },
+    "Environment/Cumulative Reward": {
+      "step": 5000000,
+      "value": 0.9264267086982727,
+      "segment": 0
+    },
+    "Environment/Group Cumulative Reward": {
+      "step": 5000000,
+      "value": 1.402723789215088,
+      "segment": 0
+    }
+  }
+}

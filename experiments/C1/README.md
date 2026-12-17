@@ -111,7 +111,16 @@ These numbers come from **training**, not from the evaluation protocol.
 | 2 | trained ([files](training/MapfC1_Base_s2)) | `8705381` | 5.0M | 0.95 | 0.97 | 0.02 | 11.1 s | 0.14 | 1.78 | 1.45 |
 | 3 | trained ([files](training/MapfC1_Base_s3)) | `0bc6cc4` | 5.0M | 0.95 | 0.98 | 0.00 | 11.3 s | 0.15 | 1.60 | 1.45 |
 | 4 | trained ([files](training/MapfC1_Base_s4)) | `fde83bf` | 5.0M | 0.91 | 0.95 | 0.00 | 13.8 s | 0.26 | 1.86 | 1.41 |
-| 5 | not started | | | | | | | | | |
+| 5 | trained ([files](training/MapfC1_Base_s5)) | `8737735` | 5.0M | 0.91 | 0.95 | 0.02 | 12.5 s | 0.18 | 1.50 | 1.40 |
+
+**All 5 seeds, averaged over each seed's last 10 summaries (last 200k steps)**, mean ± standard deviation
+across seeds. This average is steadier than a single final summary:
+
+| Success | Goals reached | Deadlock | Makespan | Robot hits / robot-min | Wall hits / robot-min | Group reward (max 1.5) | Individual reward |
+|---|---|---|---|---|---|---|---|
+| 0.945 ± 0.006 | 0.972 ± 0.003 | 0.013 ± 0.010 | 11.1 ± 0.4 s | 0.18 ± 0.05 | 1.74 ± 0.19 | 1.445 ± 0.006 | 0.98 ± 0.01 |
+
+The five brains ended within 1.2 points of each other on success (0.940–0.952).
 
 The hit rates are averages over the last 10 summaries (200k steps); the other columns are the final
 summary at 5M steps.
@@ -164,7 +173,18 @@ Seed 4's last summary (0.91 success) is lower than its usual level: averaged ove
 it is 0.94 success, 11.5 s makespan and 1.44 group reward, in line with the other seeds. A single
 20k-step summary covers only a few hundred episodes, so it moves by a few points between summaries.
 
-All four seeds learned most of the task in the first 1M steps. After that, the robots kept getting faster
+**Seed 5 learning curve** (training averages, no interruptions):
+
+| Steps | Success | Group reward | Individual reward | Makespan |
+|---|---|---|---|---|
+| 0.5M | 0.90 | 1.41 | 0.79 | 22.7 s |
+| 1.0M | 0.91 | 1.41 | 0.82 | 16.2 s |
+| 2.0M | 0.93 | 1.43 | 0.94 | 12.4 s |
+| 3.0M | 0.93 | 1.43 | 0.92 | 11.4 s |
+| 4.0M | 0.95 | 1.45 | 0.97 | 11.2 s |
+| 5.0M | 0.91 | 1.40 | 0.93 | 12.5 s |
+
+All five seeds learned most of the task in the first 1M steps. After that, the robots kept getting faster
 (makespan 13 s → 10–12 s) without losing success.
 
 **Seed 1 was interrupted once.**
