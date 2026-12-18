@@ -38572,7 +38572,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3915e6fe15e5ac4d93d0a52ad9a3292, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  models: []
+  models:
+  - name: MapfC1_Base_s1_Robot
+    model: {fileID: 5022602860645237092, guid: 24cace71db4b77d43a0e4553ff6c8035, type: 3}
+  - name: MapfC1_Base_s2_Robot
+    model: {fileID: 5022602860645237092, guid: 9aac611d7fa4bca44a781d11b32e597f, type: 3}
+  - name: MapfC1_Base_s3_Robot
+    model: {fileID: 5022602860645237092, guid: a218e462e691c0146a3167a4b005e828, type: 3}
+  - name: MapfC1_Base_s4_Robot
+    model: {fileID: 5022602860645237092, guid: 45f49d291c39aff488e50d690a63ee56, type: 3}
+  - name: MapfC1_Base_s5_Robot
+    model: {fileID: 5022602860645237092, guid: 9f615d998dddbdf4885484982762d751, type: 3}
 --- !u!114 &1159783030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38588,6 +38598,7 @@ MonoBehaviour:
   numRobots: 2
   mapType: 4
   gridSize: 12
+  legacyMap: 5
   obstacleDensity: 0.2
   taskMode: 0
   extraTasks: 2
@@ -38612,6 +38623,7 @@ MonoBehaviour:
   evalTimeScale: 20
   robotModelName: 
   masterModelName: 
+  gitCommit: 
 --- !u!4 &1159783031
 Transform:
   m_ObjectHideFlags: 0

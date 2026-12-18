@@ -226,6 +226,30 @@ namespace MapfV2.EditorTools
             EditorUtility.SetDirty(lib);
         }
 
+        /// <summary>
+        /// For the command line: opens the scene, imports every results/&lt;run&gt;/Robot.onnx and Master.onnx,
+        /// saves the scene and builds the player. Exits with code 1 if the build fails.
+        ///   Unity.exe -batchmode -quit -projectPath . -executeMethod MapfV2.EditorTools.MapfBuilder.ImportModelsAndBuild
+        /// </summary>
+        public static void ImportModelsAndBuild()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath);
+            ImportModels();
+            EditorSceneManager.SaveScene(scene);
+            var lib = Object.FindObjectOfType<ModelLibrary>();
+            Debug.Log($"[MAPFv2] Model library: {string.Join(", ", lib.models.Select(m => m.name))}");
+            var outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Builds", "MAPFv2"));
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = Path.Combine(outDir, "MAPFv2.exe"),
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None,
+            });
+            Debug.Log($"[MAPFv2] Player build: {report.summary.result}, {report.summary.totalErrors} error(s) -> {outDir}");
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) EditorApplication.Exit(1);
+        }
+
         [MenuItem("Tools/MAPF v2/Build Player (Windows, for --num-envs and evaluation)")]
         public static void BuildPlayer()
         {
