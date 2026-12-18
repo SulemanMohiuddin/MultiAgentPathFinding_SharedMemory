@@ -28,10 +28,10 @@ C1 is the floor that every later condition is measured against.
 
 ```mermaid
 flowchart LR
-    A["6 base maps"] --> B["Training<br/>MA-POCA · 5 seeds × 5M steps"]
-    B --> C["5 frozen policies"]
-    C --> D["Evaluation<br/>random · greedy · Hungarian<br/>240 episodes each"]
-    D --> E["Statistics<br/>bootstrap 95% CI · Welch + Holm"]
+    A["<b>6 base maps</b>"] --> B["<b>Training</b><br/>MA-POCA<br/>5 seeds × 5M steps"]
+    B --> C["<b>5 frozen<br/>policies</b>"]
+    C --> D["<b>Evaluation</b><br/>random · greedy · Hungarian<br/>240 episodes each"]
+    D --> E["<b>Statistics</b><br/>95% bootstrap CI<br/>Welch + Holm"]
 ```
 
 ### Key results
@@ -57,7 +57,7 @@ The full method is in [Docs/MAPFv2-method.md](../../Docs/MAPFv2-method.md); **§
 
 ## 1. Setup
 
-| | |
+| Setting | Value |
 |:--|:--|
 | **Robots** | 2 per arena, for the whole run (no curriculum to 4 robots in C1) |
 | **Policy** | one shared policy (behaviour `Robot`, parameter sharing) · MA-POCA · MLP 2 × 256 · no LSTM |
@@ -102,7 +102,7 @@ episode.</sub>
 
 ### 1.2 Robot and actions (§2)
 
-| | |
+| Property | Value |
 |:--|:--|
 | **Body** | disc, 0.7 m across |
 | **Speed** | 2 m/s forward · 1 m/s reverse · 180°/s turning |
@@ -300,7 +300,7 @@ All curves, every 20k steps, are in each run's `scalars.csv`.
 
 ### 3.1 Evaluation protocol
 
-| | |
+| Item | Description |
 |:--|:--|
 | **Models** | the 5 final policies (`Robot.onnx`), frozen |
 | **Random** (`assigner 0`) | the rule the models were trained with |
