@@ -1,0 +1,32 @@
+﻿{
+    "delay_prob":  0,
+    "num_robots":  2,
+    "legacy_map":  0,
+    "assigner":  0,
+    "started":  "2026-12-18T20:10:21",
+    "dyn_obstacles":  0,
+    "condition":  "C1_random",
+    "map_type":  5,
+    "episodes":  240,
+    "kind":  "eval",
+    "exit_code":  0,
+    "versions":  {
+                     "unity":  "2022.3.45f1",
+                     "mlagents_unity_package":  "2.0.1",
+                     "mlagents_python":  "0.30.0",
+                     "torch":  "2.5.1+cpu"
+                 },
+    "csv":  [
+                "experiments/C1/eval/C1_random_seed0_20261218_201022_23340.csv"
+            ],
+    "master_model":  "",
+    "action_noise":  0,
+    "robot_model":  "MapfC1_Base_s1_Robot",
+    "git_dirty":  false,
+    "comm_mode":  0,
+    "eval_seed":  0,
+    "finished":  "2026-12-18T20:11:14",
+    "git_commit":  "904b1996535eea54e0b28a788b6f372ee8135f38",
+    "task_mode":  0,
+    "map_split":  1
+}
