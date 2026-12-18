@@ -367,6 +367,8 @@ xychart-beta
     bar [0.942, 0.896, 0.968]
 ```
 
+<sub>The y-axis starts at 0.85 to make the differences visible.</sub>
+
 ### 3.3 Results by model
 
 | Model | Random | Greedy | Hungarian |
