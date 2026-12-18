@@ -152,8 +152,9 @@ The mazes (Map2, Map3) are where assignment matters most and where most failures
   rule tends to break ties towards paths that cross, and it had about 3× Hungarian's robot–robot
   contacts per episode (0.11 vs 0.03).
 - So Hungarian's lead over greedy partly reflects how ties are broken, not only total distance.
-- For later conditions, measure assignment cost with diagonal (8-connected) distances, which
-  rarely tie and are closer to how the robots actually move.
+- Decision (18 Dec 2026): the cost stays on the 4-connected grid for all conditions, so every
+  condition is assigned the same way and stays comparable with these C1 numbers. Report the tie
+  effect as a limitation of the greedy and Hungarian baselines.
 
 **Training vs evaluation.** Random assignment is how the models were trained. Its evaluation
 success (0.942) matches the training average (0.945), so the training numbers were not inflated.
